@@ -1,0 +1,957 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={A Sharp Capacity Criterion for Heterogeneous Four-State Potts Broadcasting on Trees},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\uvec}{\mathsf u}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\Cap}{\operatorname{Cap}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\calC}{\mathcal C}
+\title{A Sharp Capacity Criterion for Heterogeneous\\Four-State Potts Broadcasting on Trees}
+\author{Christopher D. Long\\\texttt{galizur@gmail.com}}
+\date{October 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the ferromagnetic four-state Potts broadcast process on an arbitrary
+locally finite deterministic rooted tree, suppose the edge-dependent
+second eigenvalues satisfy $0<\lambda_e\le\bar\lambda<1$. We show that
+reconstruction occurs if and only if the associated $L^3$ nonlinear
+capacity is positive, with path weights given by the products of squared
+edge eigenvalues. Neither a uniform vertex-degree bound nor a positive
+lower bound on the channel parameters is required. Reconstruction is
+unchanged by any fixed nonzero amount of additional boundary noise. We
+establish two-sided quantitative comparisons between capacity and both total
+variation and quadratic posterior information, and derive an exact series
+criterion for spherically symmetric trees, including at the Kesten--Stigum
+critical boundary. The proof rests on the
+recent four-state posterior moment-saving inequality. A
+cubic correction converts that input into a degree-free nonlinear flow
+recursion. Conversely, an elementary two-moment calculation, a controlled
+independent erasure, and an exact flow-averaged path identity give
+reconstruction from positive capacity without invoking the imported
+inequality. Without uniform contraction, the edge-local cubic loss still yields a
+weighted necessary capacity condition with edge weight $1-\lambda_e^4$.
+This weighted condition is exact on a single ray and repairs the basic
+near-noiseless-ray counterexample, but its sufficiency on general branching
+trees remains open.  A stopping-line compression does not by itself prove the
+converse, because endpoints whose paths share internal edges are conditionally
+dependent only after the intervening spins are retained.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Broadcasting on trees; four-state Potts model;
+reconstruction; nonlinear capacity; heterogeneous channels; information flow.
+
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 60K35; Secondary 82B20, 31C45.
+
+\section{Introduction}\label{sec:intro}
+
+Reconstruction on trees asks whether the spin at the root can be inferred
+with a nonvanishing advantage from the spins on arbitrarily distant
+levels. The Kesten--Stigum second-eigenvalue scale originates in
+multitype branching-process theory \cite{KS66}; broadcasting and
+information flow on trees were developed in
+\cite{EKPS00,MP03}. For the binary Ising model, nonlinear potential
+and capacity furnish finer criteria on nonregular trees, including at
+criticality. The general-tree capacity theory of Pemantle and Peres
+\cite{PP10} is an important antecedent: in its Ising setting, an
+$L^3$ capacity occurs for plus boundary conditions. Robust
+reconstruction and the role of the second eigenvalue were investigated
+by Janson and Mossel \cite{JM04}.
+
+For the symmetric Potts broadcast channel, the transition law is a
+convex combination of the identity and the uniform kernel. The
+four-state case lies at a cancellation point in the posterior
+expansion; the standard quadratic correction is insufficient and a
+higher-order term controls the critical regime. The sharpness and
+nonsharpness phenomena across the number of states were studied by
+Sly \cite{Sly11}, with later results of Mossel, Sly and Sohn
+\cite{MSS25}. Two recent manuscripts \cite{OAIThreshold,OAICapacity}
+provide, respectively, a rigorously certified four-state posterior
+moment inequality and an $L^3$ criterion for bounded-degree,
+constant-channel deterministic trees. The present note extends the
+latter to heterogeneous channels and removes the bounded-degree
+restriction, while preserving its explicit dependence on the former.
+
+Our two principal transfers are different. The 
+\emph{necessity} argument modifies the information variable by
+$f(m)=m+m^3/3000$. The moment-saving inequality makes this variable
+subadditive under every binary combination, so sequential products
+can be controlled with constants independent of the number of
+children. The resulting edge-dependent concave recursion creates an
+admissible flow by telescoping squared increments, in the spirit of
+nonlinear capacity recursions \cite{PP10}.
+
+In the \emph{sufficiency} argument we calibrate deliberately noisy
+boundary observations to an arbitrary admissible flow. Unlike the
+necessity proof, this requires only elementary identities for the
+quadratic information and a signed cubic moment of symmetric
+posterior laws. Independent erasure ensures nonnegative information
+loss without the imported cone inequality. Sampling a ray from the
+flow converts the total loss into a path sum, and the exact
+propagation factors leave a kernel bounded by $\bar\lambda^{\text{distance}}$.
+This gives a uniform lower bound on root information independently
+of the depth and of vertex degrees. Deliberately degraded boundary
+observations also appear in robust reconstruction \cite{JM04}; the
+present construction calibrates their strengths separately at every
+vertex using nonlinear capacity.  In fact, the same construction works after
+any fixed nonzero boundary channel, giving robust reconstruction and the
+explicit bound in \eqref{eq:robust-quantitative}.
+
+Finally, the edge-local cubic loss identifies the weight
+$1-\lambda_e^4$ when no uniform contraction is available, and a weighted
+telescoping flow gives a necessary condition.  The condition is exact for a
+single ray.  On a branching tree, however, first-passage stopping lines cannot
+simply be collapsed to independent block edges: distinct endpoints may share
+unobserved internal broadcast noise.  We therefore record the weighted
+converse as an open problem rather than silently assuming a false block-tree
+factorization.
+
+\section{Model, capacity, and main theorem}\label{sec:model}
+
+Let $T$ be an infinite locally finite rooted tree with root $o$ and
+levels $L_n=\{v:|v|=n\}$. Assign every edge $e$ a parameter
+\begin{equation}\label{eq:channels}
+0<\lambda_e\le\bar\lambda<1.
+\end{equation}
+The tree and the parameters are deterministic and known to the observer.
+Start with a uniform root spin in $[4]$ and, independently along edges
+conditional on the parent spins, use the transition matrix
+\[
+P_e(j\mid i)=\lambda_e\mathbf1_{\{j=i\}}+\frac{1-\lambda_e}{4}.
+\]
+Write $\uvec=(1/4,1/4,1/4,1/4)$ and let
+\[
+ p_n=\Pp(\sigma_o\in\cdot\mid\sigma_{L_n}),\qquad
+ m_n=\E|Lp_n|^2,
+\]
+\[
+ a_n=\E\,\TV(p_n,\uvec),\qquad
+ m_\infty=\lim_{n\to\infty}m_n,\qquad
+ a_\infty=\lim_{n\to\infty}a_n.
+\]
+The limits exist by data processing. Reconstruction means $a_\infty>0$,
+equivalently $m_\infty>0$ by \eqref{eq:bounds} below.
+
+For $0<\eta\le1$, independently pass every spin on $L_n$ through one
+additional symmetric Potts channel $P_\eta$, and denote the resulting root
+advantage by $a_n^{(\eta)}$.  Set
+$a_\infty^{(\eta)}=\liminf_{n\to\infty}a_n^{(\eta)}$; unlike the unnoisy
+sequence, these noisy-level advantages need not be monotone.  Thus
+$a_n^{(1)}=a_n$.  We say that the process is \emph{robustly reconstructible}
+if $a_\infty^{(\eta)}>0$ for every $\eta>0$.
+
+Put
+\begin{equation}\label{eq:rho}
+\rho(o)=1,\qquad
+\rho(v)=\prod_{e\in[o,v]}\lambda_e^2.
+\end{equation}
+A nonnegative flow $\theta$ to infinity is conserved at every nonroot
+vertex, including vertices with no children. Its mass is
+$|\theta|=\sum_{w\in\ch(o)}\theta(o,w)$. For $v\ne o$, write
+$e_v$ for its incoming edge. Define
+\begin{equation}\label{eq:capacity}
+\Cap_3(T,\rho)=\sup\left\{|\theta|:
+\sup_{\xi\in\partial T}\sum_{v\in\xi\setminus\{o\}}
+\left(\frac{\theta(e_v)}{\rho(v)}\right)^2\le1\right\}.
+\end{equation}
+The zero flow is allowed. This is the standard $L^3$ convention in which
+the path-potential exponent is $3-1=2$.
+
+\begin{theorem}[Capacity, information, and robust reconstruction]
+\label{thm:main}
+Under \eqref{eq:channels}, for every infinite locally finite deterministic
+rooted tree,
+\[
+\boxed{\quad
+\Cap_3(T,\rho)>0
+\quad\Longleftrightarrow\quad
+m_\infty>0
+\quad\Longleftrightarrow\quad
+a_\infty>0
+\quad\Longleftrightarrow\quad
+\text{robust reconstruction}.
+\quad}
+\]
+There are constants depending only on $\bar\lambda$ such that
+\begin{align}
+ c_{\bar\lambda}\min\{\Cap_3(T,\rho),1\}
+ &\le a_\infty
+ \le C_{\bar\lambda}\sqrt{\Cap_3(T,\rho)},
+ \label{eq:quantitative}\\
+ \widetilde c_{\bar\lambda}\min\{\Cap_3(T,\rho),1\}
+ &\le m_\infty
+ \le \widetilde C_{\bar\lambda}\min\{\Cap_3(T,\rho),1\}.
+ \label{eq:information-quantitative}
+\end{align}
+For every $0<\eta\le1$ one also has
+\begin{equation}\label{eq:robust-quantitative}
+ a_\infty^{(\eta)}
+ \ge c_{\bar\lambda,\eta}\min\{\Cap_3(T,\rho),1\}.
+\end{equation}
+One may take
+\begin{gather*}
+ \delta_{\bar\lambda}
+ =\frac{(1-\bar\lambda^4)/3000}{(1+9/3000)^3},\qquad
+ c_{\bar\lambda}=\frac{1-\bar\lambda}{76800},\qquad
+ C_{\bar\lambda}=\frac1{2(2\delta_{\bar\lambda})^{1/4}},\\
+ \widetilde c_{\bar\lambda}=\frac{1-\bar\lambda}{9600},\qquad
+ \widetilde C_{\bar\lambda}
+ =\max\left\{3,(2\delta_{\bar\lambda})^{-1/2}\right\},\\
+ c_{\bar\lambda,\eta}
+ =\frac1{32}\min\left\{\frac{1-\bar\lambda}{2400},3\eta^2\right\}.
+\end{gather*}
+\end{theorem}
+
+The theorem in \cite{OAICapacity} assumes a common channel parameter and a
+uniform degree bound. The present proof retains its information-flow
+strategy but strengthens both local steps. For necessity, the only imported
+probabilistic result is Proposition~3.2 of \cite{OAIThreshold}, stated
+precisely in Proposition~\ref{prop:input} below. Its source proof uses exact
+polynomial certificates. We do not claim to replace that certificate proof.
+Everything after the stated input is proved here. In particular, the
+capacity-to-reconstruction direction is independent of that input.
+
+\section{Posterior coordinates and two local inequalities}
+
+An experiment observes a random variable about a uniform input spin.
+Its posterior law is the law of its posterior vector $p$ under the marginal
+observation distribution. It is symmetric if it is invariant under
+permutations of the four spin labels. Set
+\[
+L=\begin{pmatrix}
+1&1&-1&-1\\
+1&-1&1&-1\\
+1&-1&-1&1
+\end{pmatrix},\qquad x=Lp,
+\]
+and define
+\begin{equation}\label{eq:statistics}
+m(\mu)=\E_\mu|x|^2,\qquad
+\tau(\mu)=\E_\mu x_1x_2x_3,\qquad h(\mu)=|\tau(\mu)|.
+\end{equation}
+The following bounds will be used repeatedly:
+\begin{equation}\label{eq:bounds}
+|x|^2=4\|p-\uvec\|_2^2,\quad 0\le m\le3,\quad h\le m,
+\qquad \frac m8\le\E\TV(p,\uvec)\le\frac12\sqrt m.
+\end{equation}
+For example, the lower total-variation bound follows from
+$\sum_i(p_i-1/4)^2\le\sum_i|p_i-1/4|$. The upper bound follows from
+Cauchy--Schwarz and Jensen. If an observation is degraded, its posterior
+becomes a conditional expectation of the old posterior, so $m$ cannot
+increase.
+
+A channel with parameter $t\in[0,1]$ changes the posterior to
+$\uvec+t(p-\uvec)$ and hence
+\begin{equation}\label{eq:scaling}
+x\mapsto tx,\qquad m\mapsto t^2m,\qquad
+\tau\mapsto t^3\tau,\qquad h\mapsto t^3h.
+\end{equation}
+The revealing experiment has $m=3$ and $\tau=1$.
+
+\begin{proposition}[Imported moment-saving input, pinned form]
+\label{prop:input}
+There is a class $\calC$ of symmetric posterior laws containing the
+revealing and uninformative laws and closed under every channel step
+$t\in[0,1]$, conditionally independent products, and observed mixtures.
+If $\mu,\nu\in\calC$, $u=m(\mu)$, and $v=m(\nu)$, then
+\begin{equation}\label{eq:input-strong}
+ m(\mu\star\nu)
+ \le u+v-
+ \frac{\E_\mu[|x|^4]v+u\E_\nu[|x|^4]}{1000}.
+\end{equation}
+Consequently, with $c=1/1000$,
+\begin{equation}\label{eq:input}
+ m(\mu\star\nu)\le u+v-cuv(u+v).
+\end{equation}
+\end{proposition}
+
+The closure statement and \eqref{eq:input-strong} are the content used from
+\cite[Proposition~3.2]{OAIThreshold}, whose source is pinned in the
+bibliography to commit
+\texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}.  The implication
+\eqref{eq:input} follows from Jensen's inequalities
+$\E_\mu|x|^4\ge u^2$ and $\E_\nu|x|^4\ge v^2$.  In particular, the
+source statement applies to nonidentical branch experiments and arbitrary
+channel parameters.  Every finite subtree broadcast experiment and every
+partial product of its branches belongs to $\calC$.  Limiting posterior laws
+will not need to belong to $\calC$.
+
+The next lemma, unlike Proposition~\ref{prop:input}, needs only symmetry.
+It strengthens the smoothing-dependent estimate in
+\cite[Lemma~4.1]{OAICapacity}.
+
+\begin{lemma}[Universal local moment bounds]\label{lem:local}
+For any two symmetric posterior laws, put $u=m(\mu)$ and $v=m(\nu)$. Then
+\begin{align}
+ m(\mu\star\nu)
+ &\ge u+v-7\bigl(h(\mu)v+u h(\nu)\bigr),
+ \label{eq:mlower}\\
+ h(\mu\star\nu)
+ &\le h(\mu)+h(\nu)+460uv.
+ \label{eq:hupper}
+\end{align}
+No smoothing or membership in $\calC$ is assumed.
+\end{lemma}
+
+\begin{proof}
+Take independent marginal posterior vectors $p,q$, and write
+$x=Lp$, $y=Lq$, and $s=x\cdot y$. The joint marginal distribution
+of the observations is their independent marginal product weighted by
+(cf. the posterior-product formalism in \cite{MM06})
+\[
+ Z=4\sum_i p_iq_i=1+s.
+\]
+When $Z>0$, the combined posterior has coordinates
+\begin{equation}\label{eq:bayes}
+ LP=\frac NZ,\qquad N=x+y+R,\qquad
+ R_i=x_jy_k+x_ky_j,\quad\{i,j,k\}=\{1,2,3\}.
+\end{equation}
+In particular, $|N_i|\le Z$ and $0\le Z\le4$. At $Z=0$, all
+$N_i$ vanish; all weighted posterior quantities below are assigned zero.
+Their bounds show that these extensions are continuous.
+
+Symmetry acts on $x$ by coordinate permutations and even sign changes.
+Consequently
+\[
+ \E x_i=0,\qquad \E x_ix_j=\frac u3\mathbf1_{\{i=j\}},
+\]
+and among degree-three monomials only $x_1x_2x_3$ can have nonzero
+expectation. Put $\tau_1=\tau(\mu)$ and $\tau_2=\tau(\nu)$.
+Direct expansion gives
+\[
+ \E|R|^2=\frac23uv,\qquad\E s^2=\frac13uv,
+\]
+\[
+ \E[s\,x\cdot R]=2\tau_1v,\qquad
+ \E[s\,y\cdot R]=2u\tau_2,\qquad
+ \E[s|R|^2]=6\tau_1\tau_2.
+\]
+Using $Z^{-1}=1-s+s^2/Z$, with the marginal weight $Z$ included,
+we obtain the exact identity
+\begin{equation}\label{eq:exactm}
+ m(\mu\star\nu)
+ =u+v-4(\tau_1v+u\tau_2)-6\tau_1\tau_2
+ +\E\frac{|N|^2s^2}{Z}.
+\end{equation}
+The mixed quadratic terms cancel since $\E|R|^2=2\E s^2$.
+The remainder is nonnegative. Also
+$|\tau_1\tau_2|\le\tfrac12(h(\mu)v+u h(\nu))$, by $h\le m$.
+This proves \eqref{eq:mlower}.
+
+For the third moment,
+\[
+ \tau(\mu\star\nu)=\E\frac{N_1N_2N_3}{Z^2},\qquad
+ Z^{-2}-(1-2s)=\frac{s^2(3+2s)}{Z^2}.
+\]
+Because $|N_i|\le Z$, $-1\le s\le3$, and $Z\le4$, the absolute
+remainder after replacing $Z^{-2}$ by $1-2s$ is at most
+\[
+ 36\E s^2=12uv.
+\]
+The polynomial $N_1N_2N_3(1-2s)$ has coefficient absolute sum at most
+$4^3(1+6)=448$. Its only pure terms are
+$x_1x_2x_3+y_1y_2y_3$. A mixed term of degree one in either vector
+averages to zero. Every other mixed term has degree at least two in
+each vector and absolute expectation at most $uv$: all coordinate
+absolute values are at most one, and retaining two factors bounds each
+marginal monomial by the corresponding squared norm. Thus its
+expectation differs from $\tau_1+\tau_2$ by at most $448uv$.
+Adding the remainder proves \eqref{eq:hupper}.
+All expressions at $Z=0$ extend as asserted because they are bounded
+by a constant times $Z$, possibly multiplied by a bounded power of $s$.
+\end{proof}
+
+\section{Reconstruction implies positive capacity}
+
+\subsection{A cubic statistic removes degree dependence}
+
+Set
+\begin{equation}\label{eq:f}
+K=\frac c3=\frac1{3000},\qquad f(t)=t+Kt^3.
+\end{equation}
+If $t=m(\mu\star\nu)$ for laws in $\calC$, put
+$u=m(\mu)$ and $v=m(\nu)$.  Then \eqref{eq:input} and $t\le u+v$ give
+\begin{align*}
+f(t)&\le u+v-cuv(u+v)+K(u+v)^3\\
+&=f(u)+f(v)+(3K-c)uv(u+v)=f(u)+f(v).
+\end{align*}
+Thus $f(m)$ is subadditive under any finite product. The number of
+children never enters the constant.
+
+Let $m_v^{(n)}$ be the information at $v$ from descendants at distance
+$n$, and set $m_v=\lim_n m_v^{(n)}$. Data processing gives these
+limits in $[0,3]$. For $r_{vw}=\lambda_{vw}^2$, channel scaling,
+subadditivity of $f(m)$, and passage to the limit imply
+\begin{equation}\label{eq:fy}
+f(m_v)\le\sum_{w\in\ch(v)}f(r_{vw}m_w).
+\end{equation}
+All sums are finite. No closure assertion about a limiting posterior
+is used.
+
+Put
+\[
+y_v=f(m_v),\qquad M_0=1+9K,\qquad
+\delta=\frac{K(1-\bar\lambda^4)}{M_0^3}>0.
+\]
+Since $y_w\le M_0m_w$ and
+\[
+f(rm)=rf(m)-Kr(1-r^2)m^3,
+\]
+equation \eqref{eq:fy} yields
+\[
+y_v\le\sum_w r_{vw}y_w(1-\delta y_w^2)
+\le\sum_w\frac{r_{vw}y_w}{\sqrt{1+2\delta y_w^2}}.
+\]
+The last inequality is the tangent bound
+$1-t\le(1+2t)^{-1/2}$ for $t\ge0$. Therefore
+$z_v=\sqrt{2\delta}\,y_v$ satisfies
+\begin{equation}\label{eq:z}
+z_v\le\sum_w\frac{r_{vw}z_w}{\sqrt{1+z_w^2}}.
+\end{equation}
+
+\subsection{Constructing the flow explicitly}
+
+Choose coefficients
+\[
+0\le d_{vw}\le\frac{r_{vw}}{\sqrt{1+z_w^2}},\qquad
+z_v=\sum_w d_{vw}z_w.
+\]
+To do so, multiply all upper-bound coefficients by the ratio of $z_v$
+to the right side of \eqref{eq:z}; if that side is zero, use zero
+coefficients. Define
+\[
+\ell_o=1,\qquad\ell_w=\ell_vd_{vw},\qquad
+\vartheta(v,w)=\ell_wz_w.
+\]
+These equations give flow conservation and root mass $z_o$.
+With $g_v=\ell_v/\rho(v)$ and
+$\rho(w)=\rho(v)r_{vw}$, we have
+\[
+g_w^2(1+z_w^2)\le g_v^2,
+\qquad
+\left(\frac{\vartheta(v,w)}{\rho(w)}\right)^2
+\le g_v^2-g_w^2.
+\]
+Summing on a ray telescopes to at most $g_o^2=1$. Hence, since
+$m_o=m_\infty$,
+\begin{equation}\label{eq:necessityquant}
+\Cap_3(T,\rho)\ge\sqrt{2\delta}\,f(m_\infty)
+\ge\sqrt{2\delta}\,m_\infty.
+\end{equation}
+Reconstruction implies $m_\infty>0$ by \eqref{eq:bounds}, proving this
+direction. The same bound and
+$a_\infty\le\tfrac12\sqrt{m_\infty}$ give the upper inequality in
+\eqref{eq:quantitative}.  It also gives
+$m_\infty\le(2\delta)^{-1/2}\Cap_3(T,\rho)$; together with
+$m_\infty\le3$, this is the upper inequality in
+\eqref{eq:information-quantitative}.
+
+\subsection{A weighted necessary condition without uniform contraction}
+
+The preceding argument has an edge-local form that does not require a common
+upper bound on the channel parameters.  It identifies a natural replacement
+for the unweighted capacity on nearly noiseless rays.
+
+\begin{proposition}[Weighted necessary capacity]\label{prop:weighted-necessity}
+Assume only that $0<\lambda_e<1$ for every edge, and retain the definition
+\eqref{eq:rho}.  For $v\ne o$, put
+\[
+ \omega(v)=1-\lambda_{e_v}^4
+\]
+and define
+\begin{equation}\label{eq:weighted-capacity}
+ \Cap_{3,\omega}(T,\rho)=\sup\left\{|\theta|:
+ \sup_{\xi\in\partial T}\sum_{v\in\xi\setminus\{o\}}
+ \omega(v)\left(\frac{\theta(e_v)}{\rho(v)}\right)^2\le1\right\}.
+\end{equation}
+Then
+\begin{equation}\label{eq:weighted-necessity}
+ \Cap_{3,\omega}(T,\rho)
+ \ge \sqrt{\frac{2K}{M_0^3}}\,f(m_\infty)
+ \ge \sqrt{\frac{2K}{M_0^3}}\,m_\infty.
+\end{equation}
+In particular, reconstruction implies
+$\Cap_{3,\omega}(T,\rho)>0$ without any uniform contraction hypothesis.
+\end{proposition}
+
+\begin{proof}
+For an edge $e=(v,w)$ write $r_e=\lambda_e^2$ and
+\[
+ \kappa_e=\frac{K(1-r_e^2)}{M_0^3}
+ =\frac{K\omega(w)}{M_0^3}.
+\]
+The identity for $f(rm)$ and $y_w\le M_0m_w$ give the edge-local recursion
+\begin{equation}\label{eq:edge-local-recursion}
+ y_v\le\sum_{w\in\ch(v)}r_e y_w(1-\kappa_e y_w^2).
+\end{equation}
+Here $0\le\kappa_e y_w^2<1$, since $y_w\le f(3)=3M_0$ and
+$9K/M_0<1$.  Choose coefficients
+\[
+ 0\le d_e\le r_e(1-\kappa_e y_w^2),\qquad
+ y_v=\sum_{w\in\ch(v)}d_e y_w,
+\]
+and define
+\[
+ \ell_o=1,\qquad \ell_w=\ell_vd_e,\qquad
+ \theta(e)=\ell_wy_w,
+ \qquad g_v=\frac{\ell_v}{\rho(v)}.
+\]
+This is a flow of mass $y_o=f(m_\infty)$, and
+\[
+ \frac{g_w}{g_v}=\frac{d_e}{r_e}
+ \le1-\kappa_e y_w^2.
+\]
+Put $x=\kappa_e y_w^2$.  Since $0\le x<1$,
+\[
+ 2\kappa_e\left(\frac{\theta(e)}{\rho(w)}\right)^2
+ =2xg_w^2
+ \le g_v^2-g_w^2;
+\]
+indeed the worst case is $g_w/g_v=1-x$, where the inequality reduces to
+$2x(1-x)^2\le1-(1-x)^2$.  Summing along a ray telescopes and gives
+\[
+ \frac{2K}{M_0^3}
+ \sum_{w\in\xi\setminus\{o\}}\omega(w)
+ \left(\frac{\theta(e_w)}{\rho(w)}\right)^2\le1.
+\]
+Scaling the flow by $\sqrt{2K/M_0^3}$ proves
+\eqref{eq:weighted-necessity}.
+\end{proof}
+
+\begin{remark}[Why the edge-local weight is natural]
+The weight $1-\lambda_e^4$ is forced by the exact cubic loss in the necessity
+recursion and repairs the one-ray counterexample in
+Remark~\ref{rem:contraction-boundary}.  Proposition~\ref{prop:weighted-ray}
+shows that it is also exact on a single ray; the branching-tree converse is
+discussed in Remark~\ref{rem:weighted-converse}.
+\end{remark}
+
+\section{Positive capacity implies reconstruction}
+
+This direction uses only Lemma~\ref{lem:local}. We introduce a harmless
+optional erasure to ensure nonnegative information deficits without
+assuming Proposition~\ref{prop:input}.
+
+\subsection{Products followed by erasure}
+
+For symmetric experiments with information $u,v$, form their raw product,
+whose information is $m_*$. If $m_*>u+v$, retain the combined observation
+with probability $(u+v)/m_*$ and otherwise output a fixed erasure symbol;
+if $m_*\le u+v$, retain it always. The retention coin is independent
+of the spin and of all observations; its parameter depends only on the
+experiment laws. Conditional on erasure, the posterior is uniform.
+Thus the new experiment has information
+\[
+m'=\min\{m_*,u+v\}
+\]
+and third-moment magnitude at most that of the raw product. Lemma
+\ref{lem:local} gives
+\begin{equation}\label{eq:erasure}
+0\le u+v-m'\le7(h_1v+u h_2),\qquad
+h'\le h_1+h_2+460uv.
+\end{equation}
+The experiment remains symmetric and is a degradation of the original
+pair. Independent random coins in disjoint subtrees preserve the
+conditional independence needed at subsequent products.
+
+\subsection{A flow profile and finite observations}
+
+Fix $0<\eta\le1$.  Take an admissible flow of mass $\alpha>0$, and
+scale it down so that $\alpha\le1$. For
+$0<\varepsilon\le\min\{1,3\eta^2\}$, set
+\[
+\Theta(v)=\varepsilon\theta(e_v)\ (v\ne o),\qquad
+\Theta(o)=M=\varepsilon\alpha,\qquad
+X_v=\frac{\Theta(v)}{\rho(v)}.
+\]
+Flow conservation says
+\begin{equation}\label{eq:profile}
+X_v=\sum_{w\in\ch(v)}\lambda_{vw}^2X_w.
+\end{equation}
+Every positive-flow edge extends to an infinite ray, so admissibility
+gives $X_v\le\varepsilon$ for $v\ne o$. Also $X_o=M\le\varepsilon$.
+On every ray,
+\begin{equation}\label{eq:energy}
+\sum_{v\in\xi}X_v^2\le2\varepsilon^2.
+\end{equation}
+This normalization replaces the uniform degree bound used to control
+the root in the homogeneous argument.
+
+Fix a depth $n$ and suppose first that the observer sees the level spins
+after the additional channel $P_\eta$.  Since
+$t_v=\sqrt{X_v/3}\le\sqrt{\varepsilon/3}\le\eta$, pass this noisy
+observation through a further independent channel of parameter $t_v/\eta$.
+The composition is $P_{t_v}$, so the terminal experiment has
+\begin{equation}\label{eq:terminal}
+\widehat m_v=X_v,\qquad
+\widehat h_v=(X_v/3)^{3/2}\le X_v.
+\end{equation}
+Proceed upward. At each vertex pass each constructed child experiment
+through its actual edge channel, and combine the branches sequentially
+using \eqref{eq:erasure}. All experiments so obtained are degradations
+of the level-$n$ observation. Their information satisfies
+\begin{equation}\label{eq:below}
+0\le\widehat m_v\le X_v
+\end{equation}
+by induction and \eqref{eq:profile}. Empty observations and zero-flow
+subtrees cause no difficulty.
+
+\subsection{Local deficits with constants independent of degree}
+
+At an internal vertex, write
+\[
+b_w=\lambda_{vw}^2\widehat m_w,\qquad
+h'_w=\lambda_{vw}^3\widehat h_w,\qquad
+S=\sum_w b_w\le X_v,\qquad H=\sum_w h'_w.
+\]
+Let
+\begin{equation}\label{eq:deficit}
+D_v=\sum_w\lambda_{vw}^2\widehat m_w-\widehat m_v.
+\end{equation}
+With $C_0=460$, sequential use of \eqref{eq:erasure} gives
+\begin{equation}\label{eq:sharpaggregate}
+\widehat h_v\le H+\frac{C_0}{2}S^2,
+\qquad 0\le D_v\le7SH+\frac{7C_0}{6}S^3.
+\end{equation}
+Here are the details of the degree-independent sums. Order the children
+and put $s_{j-1}=\sum_{i<j}b_i$, $H_{j-1}=\sum_{i<j}h'_i$.
+The partial product has $m\le s_{j-1}$ and
+$h\le H_{j-1}+(C_0/2)s_{j-1}^2$. The accumulated third-moment
+errors are bounded by
+$C_0\sum_j s_{j-1}b_j\le(C_0/2)S^2$.
+The mixed loss terms satisfy
+\[
+\sum_j(H_{j-1}b_j+s_{j-1}h'_j)\le SH,
+\qquad
+\sum_j s_{j-1}^2b_j\le\int_0^S t^2\,dt=\frac{S^3}{3}.
+\]
+These are exactly \eqref{eq:sharpaggregate}.
+
+Fix $A=600$. Since $A\ge C_0/2$, $A\ge7C_0/6$, and $A\ge7$,
+we may use the simpler bounds
+\begin{align}
+\widehat h_v&\le\sum_w\lambda_{vw}^3\widehat h_w+AX_v^2,
+\label{eq:hrec}\\
+0\le D_v&\le AX_v\left(\sum_w\lambda_{vw}^3\widehat h_w+X_v^2\right).
+\label{eq:drec}
+\end{align}
+Crucially, the propagated third moments have their exact channel factors;
+the constant $A$ multiplies only newly inserted errors.
+
+For a descendant $u$ of $v$, put
+\[
+\Lambda(v,u)=\prod_{e\in[v,u]}\lambda_e,
+\qquad\Lambda(v,v)=1.
+\]
+Unfolding \eqref{eq:hrec} in \eqref{eq:drec}, and using
+\eqref{eq:terminal}, gives
+\begin{align}
+D_v\le{}& A^2X_v
+\sum_{\substack{u\succeq v\\|u|<n}}\Lambda(v,u)^3X_u^2
+\notag\\
+&+AX_v\sum_{\substack{u\succeq v\\|u|=n}}
+\Lambda(v,u)^3X_u.
+\label{eq:unfold}
+\end{align}
+There is no repeated multiplication by $A$ along the depth of the tree.
+Each error is inserted once and thereafter propagated only by channel
+products.
+
+Multiplying \eqref{eq:deficit} by $\rho(v)$ and summing over internal
+vertices telescopes, because $\rho(w)=\rho(v)\lambda_{vw}^2$:
+\begin{equation}\label{eq:telescope}
+\widehat m_o=M-\sum_{|v|<n}\rho(v)D_v.
+\end{equation}
+
+\subsection{The heterogeneous path identity}
+
+Choose $V_n\in L_n$ with probability $\Theta(V_n)/M$, and let
+$V_0=o,V_1,\ldots,V_n$ be its ancestors. Conservation gives
+\begin{equation}\label{eq:pathlaw}
+\Pp(V_j=u)=\frac{\Theta(u)}M.
+\end{equation}
+Every path with positive probability extends to an infinite ray and
+satisfies \eqref{eq:energy}. The exact identity
+\begin{equation}\label{eq:keyidentity}
+\boxed{\quad \rho(v)\Lambda(v,u)^3X_u
+=\Lambda(v,u)\Theta(u)\quad}
+\end{equation}
+is the required transfer of the third-moment propagation to the flow.
+Indeed, $\rho(u)=\rho(v)\Lambda(v,u)^2$.
+
+For fixed depths $i\le j<n$, summing over descendants in the first
+term of \eqref{eq:unfold} becomes
+\begin{align*}
+&\sum_{|v|=i}\rho(v)X_v
+\sum_{\substack{u\succeq v\\|u|=j}}\Lambda(v,u)^3X_u^2\\
+&\hspace{20mm}=M\E\bigl[\Lambda(V_i,V_j)X_{V_i}X_{V_j}\bigr].
+\end{align*}
+The terminal term similarly becomes
+$M\E[\Lambda(V_i,V_n)X_{V_i}]$.
+Hence
+\begin{align}
+\frac1M\sum_{|v|<n}\rho(v)D_v
+\le{}& A^2\E\sum_{0\le i\le j<n}
+\Lambda(V_i,V_j)X_{V_i}X_{V_j}\notag\\
+&+A\E\sum_{i<n}\Lambda(V_i,V_n)X_{V_i}.
+\label{eq:pathloss}
+\end{align}
+The kernel is path-dependent, but
+$\Lambda(V_i,V_j)\le\bar\lambda^{j-i}$. For each fixed $k\ge0$,
+Cauchy--Schwarz and \eqref{eq:energy} imply pathwise
+\[
+\sum_i X_{V_i}X_{V_{i+k}}\le2\varepsilon^2.
+\]
+Also $X_{V_i}\le\varepsilon$. Therefore \eqref{eq:pathloss} is at
+most
+\begin{equation}\label{eq:lossbound}
+\frac{2A^2\varepsilon^2}{1-\bar\lambda}
++\frac{A\bar\lambda\varepsilon}{1-\bar\lambda}.
+\end{equation}
+Choose
+\begin{equation}\label{eq:eps}
+ \varepsilon=\varepsilon_{\bar\lambda,\eta}
+ :=\min\left\{\frac{1-\bar\lambda}{4A},3\eta^2\right\}.
+\end{equation}
+The expression in \eqref{eq:lossbound} is increasing in $\varepsilon$ and
+is therefore at most $(1+\bar\lambda)/8<1/4$.  In particular,
+\eqref{eq:telescope} gives $\widehat m_o\ge M/2$ for every $n$.
+The noisy level observation has at least this information, so
+\begin{equation}\label{eq:advantage}
+ a_n^{(\eta)}\ge\frac{\varepsilon_{\bar\lambda,\eta}\alpha}{16}>0
+ \qquad(n\ge1).
+\end{equation}
+Thus positive capacity implies robust reconstruction.
+
+For the quantitative bounds, write $C=\Cap_3(T,\rho)$.  If $C>0$, an
+admissible flow can be chosen and scaled to mass
+$\alpha=\min\{1,C/2\}$, which is at least
+$\tfrac12\min\{C,1\}$.  Equation \eqref{eq:advantage} gives
+\eqref{eq:robust-quantitative}.  At $\eta=1$,
+$\varepsilon_{\bar\lambda,1}=(1-\bar\lambda)/2400$, giving the lower
+inequality in \eqref{eq:quantitative}.  The same construction gives
+$m_\infty\ge\varepsilon_{\bar\lambda,1}\alpha/2$, hence the lower
+inequality in \eqref{eq:information-quantitative}.  If $C=0$, all lower
+bounds are immediate.  Together with the necessity direction, this completes
+Theorem~\ref{thm:main}.
+
+\section{The weighted boundary without uniform contraction}
+
+The weighted necessary condition is exact on a ray and suggests a natural
+extension problem for general trees.
+
+\begin{proposition}[Exact weighted criterion on one ray]\label{prop:weighted-ray}
+Let $T$ consist of one infinite ray with edge parameters
+$0<\lambda_k<1$.  Then
+\[
+ a_\infty>0
+ \quad\Longleftrightarrow\quad
+ \Cap_{3,\omega}(T,\rho)>0
+ \quad\Longleftrightarrow\quad
+ \prod_{k\ge1}\lambda_k>0.
+\]
+More precisely,
+\begin{equation}\label{eq:ray-weighted-capacity}
+ \Cap_{3,\omega}(T,\rho)
+ =\left(\sum_{k\ge1}
+ \frac{1-\lambda_k^4}{\rho_k^2}\right)^{-1/2},
+ \qquad \rho_k=\prod_{j=1}^k\lambda_j^2,
+\end{equation}
+with the convention that a divergent sum gives capacity zero.
+\end{proposition}
+
+\begin{proof}
+Every flow on a ray is constant, which gives the first formula in
+\eqref{eq:ray-weighted-capacity}.  Since
+\[
+ \frac{1-\lambda_k^4}{\rho_k^2}
+ =\frac1{\rho_k^2}-\frac1{\rho_{k-1}^2},
+ \qquad \rho_0=1,
+\]
+the partial sums telescope to $\rho_n^{-2}-1$.  Thus the capacity is positive
+exactly when $\inf_n\rho_n>0$, equivalently when
+$\prod_k\lambda_k>0$.  Observing the spin at depth $n$ alone gives root total
+variation advantage $3\prod_{k=1}^n\lambda_k/4$, proving the reconstruction
+equivalence.
+\end{proof}
+
+\begin{remark}[The unresolved weighted converse on branching trees]
+\label{rem:weighted-converse}
+It is natural to conjecture that
+$\Cap_{3,\omega}(T,\rho)>0$ is also sufficient on every locally finite tree
+with $0<\lambda_e<1$.  The most immediate stopping-line reduction is not a
+proof.  If several stopping vertices below $u$ share an initial path, their
+spins share the noise on that path and are not conditionally independent given
+$\sigma_u$.  Collapsing them to distinct children of a block vertex therefore
+does not produce a Potts broadcast tree.  A proof of the weighted converse
+would need either a local recursion that keeps the intervening branch spins or
+a new weighted control of the path-loss kernel in
+\eqref{eq:pathloss}.
+\end{remark}
+
+\section{Consequences and the contraction boundary}
+
+\begin{corollary}[Spherical trees]\label{cor:spherical}
+Suppose every vertex at the same depth has the same number of children,
+let $N_k=|L_k|$, and suppose every depth-$k$ edge has parameter
+$\lambda_k\le\bar\lambda<1$. Put $\rho_k=\prod_{j=1}^k\lambda_j^2$.
+Then
+\[
+\Cap_3(T,\rho)=
+\left(\sum_{k\ge1}(N_k\rho_k)^{-2}\right)^{-1/2},
+\]
+where the value is zero if the series diverges. Consequently reconstruction
+occurs exactly when that series converges.
+\end{corollary}
+
+\begin{proof}
+The uniform flow of mass $a$ assigns $a/N_k$ to each depth-$k$ edge,
+giving the displayed path energy. Conversely, choose a uniform ray,
+so its vertex at level $k$ is uniform on $L_k$. For any flow of mass
+$a$, Jensen gives
+\[
+\E\left(\frac{\theta(e_{V_k})}{\rho_k}\right)^2
+\ge\left(\frac{a}{N_k\rho_k}\right)^2.
+\]
+Average the path potential and sum by monotone convergence. Its supremum
+is at least this average, proving optimality of the uniform flow.
+\end{proof}
+
+In particular, if $N_k\rho_k\asymp k^\beta$, the criterion is
+$\beta>1/2$. On a regular $d$-ary tree with common parameter $\lambda$,
+it reduces to $d\lambda^2>1$, including nonreconstruction at equality.
+These are direct consequences of the proved series criterion.
+
+\begin{remark}[Why the upper contraction restriction matters]\label{rem:contraction-boundary}
+The uniform upper bound cannot simply be discarded, even when every
+edge is strictly noisy. On one infinite ray, take
+$\lambda_k=\exp(-2^{-k})$. Then
+\[
+\prod_{k=1}^n\lambda_k=\exp(-(1-2^{-n}))\longrightarrow e^{-1}.
+\]
+Composition of these symmetric channels multiplies their parameters,
+so the reconstruction advantage tends to $3/(4e)>0$.
+Every nonzero flow on a ray is constant, while $\rho(v)\le1$;
+therefore every summand in its capacity potential is at least the
+square of its mass. The capacity is zero. This counterexample has
+$\lambda_k<1$ at every edge and even a common positive lower bound.
+Thus the omitted lower bound and degree bound are unnecessary, whereas
+some hypothesis replacing uniform contraction would be needed to go
+beyond \eqref{eq:channels} with the unmodified capacity.  On the other hand,
+$\sum_k(1-\lambda_k^4)<\infty$ and $\rho_k$ stays bounded away from zero, so
+the weighted capacity in \eqref{eq:weighted-capacity} is positive.  This is
+consistent with Proposition~\ref{prop:weighted-necessity}.
+\end{remark}
+
+\begin{remark}[Zero edges]
+The statement assumes strictly positive edge parameters so that
+$\rho^{-1}$ is defined. An edge with $\lambda_e=0$ separates the spin
+below it completely from the root. If zero edges are to be admitted,
+remove their downstream components and use the theorem on the remaining
+root component; the capacity formula must be interpreted on that
+component, not by dividing by zero. If the remaining root component is
+finite, reconstruction is impossible and its capacity is zero.
+\end{remark}
+
+\section{Dependence on computationally certified input}
+\label{sec:provenance}
+
+The only imported inequality in the proof of
+Theorem~\ref{thm:main} and Proposition~\ref{prop:weighted-necessity} is
+Proposition~\ref{prop:input}, the preserved-class moment-saving estimate of
+\cite[Proposition~3.2]{OAIThreshold}.  The exact statement used here is
+reproduced in \eqref{eq:input-strong}, including closure under arbitrary
+channel parameters and nonidentical products.  The cited source is pinned to
+commit \texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb} and proves its
+underlying polynomial inequalities with exact rational coefficient
+certificates, subdivision, and executable verifiers; see its certificate and
+finite-verification sections.  Consequently, our necessity proofs invoke a
+fully stated theorem of the cited preprint.  The sufficiency implication,
+robust reconstruction statement, and their quantitative lower bounds are
+independent of that imported result.  All remaining estimates, including the
+universal product identities, the cubic subadditivity argument, the flow
+recursions, and the heterogeneous path summation, are established here.
+\begin{thebibliography}{99}
+\bibitem{KS66}
+H. Kesten and B. P. Stigum,
+\emph{Additional limit theorems for indecomposable multidimensional
+Galton--Watson processes}, Ann. Math. Statist. \textbf{37} (1966),
+1463--1481. \href{https://doi.org/10.1214/aoms/1177699139}{doi:10.1214/aoms/1177699139}.
+
+\bibitem{EKPS00}
+W. Evans, C. Kenyon, Y. Peres, and L. J. Schulman,
+\emph{Broadcasting on trees and the Ising model},
+Ann. Appl. Probab. \textbf{10} (2000), 410--433.
+\href{https://doi.org/10.1214/aoap/1019487349}{doi:10.1214/aoap/1019487349}.
+
+\bibitem{MP03}
+E. Mossel and Y. Peres,
+\emph{Information flow on trees},
+Ann. Appl. Probab. \textbf{13} (2003), 817--844.
+\href{https://doi.org/10.1214/aoap/1060202828}{doi:10.1214/aoap/1060202828}.
+
+\bibitem{JM04}
+S. Janson and E. Mossel,
+\emph{Robust reconstruction on trees is determined by the second
+eigenvalue}, Ann. Probab. \textbf{32} (2004), 2630--2649.
+\href{https://doi.org/10.1214/009117904000000153}{doi:10.1214/009117904000000153}.
+
+\bibitem{MM06}
+M. M\'ezard and A. Montanari,
+\emph{Reconstruction on trees and spin glass transition},
+J. Stat. Phys. \textbf{124} (2006), 1317--1350.
+\href{https://doi.org/10.1007/s10955-006-9162-3}{doi:10.1007/s10955-006-9162-3}.
+
+\bibitem{PP10}
+R. Pemantle and Y. Peres,
+\emph{The critical Ising model on trees, concave recursions and
+nonlinear capacity}, Ann. Probab. \textbf{38} (2010), 184--206.
+\href{https://doi.org/10.1214/09-AOP482}{doi:10.1214/09-AOP482}.
+
+\bibitem{Sly11}
+A. Sly,
+\emph{Reconstruction for the Potts model},
+Ann. Probab. \textbf{39} (2011), 1365--1406.
+\href{https://doi.org/10.1214/10-AOP584}{doi:10.1214/10-AOP584}.
+
+\bibitem{MSS25}
+E. Mossel, A. Sly, and Y. Sohn,
+\emph{Exact phase transitions for stochastic block models and
+reconstruction on trees}, Ann. Probab. \textbf{53} (2025), 967--1018.
+\href{https://doi.org/10.1214/24-AOP1723}{doi:10.1214/24-AOP1723};
+\href{https://arxiv.org/abs/2212.03362}{arXiv:2212.03362}.
+
+\bibitem{OAIThreshold}
+OpenAI,
+\emph{The Reconstruction Threshold for the Ferromagnetic Four-State
+Potts Model}, preprint, October 5, 2026; source pinned to commit
+\texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}.
+\href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026}{Manuscript, source, and exact certificate programs}.
+
+\bibitem{OAICapacity}
+OpenAI,
+\emph{A Capacity Criterion for Four-State Potts Reconstruction on
+Trees}, preprint, October 5, 2026; source pinned to commit
+\texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}.
+\href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-Capacity-Criterion-for-Four-State-Potts-Reconstruction-on-Trees-October-5-2026}{Manuscript and source}.
+\end{thebibliography}
+\end{document}

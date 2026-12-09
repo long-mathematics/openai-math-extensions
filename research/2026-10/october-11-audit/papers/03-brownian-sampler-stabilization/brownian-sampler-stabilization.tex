@@ -1,0 +1,919 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Law}{\mathcal{L}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\PhiBar}{\overline\Phi}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\GammaLaw}{Gamma}
+
+\title{Exact Observation-Time Stabilization Laws\\for the Brownian Factor-of-IID Sampler}
+\author{Christopher D. Long\\\texttt{galizur@gmail.com}}
+\date{October 11, 2026}
+\hypersetup{pdftitle={Exact Observation-Time Stabilization Laws for the Brownian Factor-of-IID Sampler},pdfauthor={Christopher D. Long}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+OpenAI's Brownian factor-of-IID sampler transforms independent Brownian
+innovations into a path field whose joint law with its binary output $X$ is
+that of
+\[
+  Y_i(t)=tX_i+B_i(t),
+\]
+where the $B_i$ are independent standard Brownian motions independent of
+$X$.  We analyze the continuous-time midpoint readout
+$\widehat X_i(t)=\1\{Y_i(t)>t/2\}$.  If $T_i$ is the supremum of the times at which coordinate $i$ is
+ decoded incorrectly, then, conditionally on the entire
+sampled configuration, the variables $T_i$ are independent with common law
+$4\chi_1^2=\GammaLaw(1/2,8)$.  In particular, the stabilization-time field
+is independent of the sampled configuration.  We obtain the exact finite-set
+law
+\[
+  \P\!\left(\max_{i\in A}T_i\le t\right)
+  =\left[1-2\Phi\!\left(-\frac{\sqrt t}{2}\right)\right]^{|A|},
+\]
+an exact binomial law for the remaining terminal defects, explicit confidence
+horizons, and a Gumbel limit with centering
+$8\log M-4\log\log M-4\log\pi$ and scale $8$.  We also prove moment
+asymptotics, unequal-rate and deterministic-clock versions, and a quantitative
+Poisson transfer principle for heterogeneous coordinates.  For finite target
+spaces we also record an exact entropy--MMSE identity and compare the midpoint
+readout with the full Bayes decoder.  These are observation-time statements for
+the reconstructed path, not coding-radius estimates for the factor map.  The
+results apply, in particular, to the free uniform spanning forest sampler
+constructed in the OpenAI preprint.
+\end{abstract}
+
+\section{Introduction}
+
+The free uniform spanning forest is a central probability measure on infinite
+graphs; see, for example, \cite{BLPS2001,LyonsPeres2016}.  An OpenAI
+preprint, cited below at a fixed repository commit, proves that the free
+uniform spanning forest on every infinite, connected, locally finite, simple, unweighted graph is a factor of independent
+vertex labels \cite{OpenAI2026FUSF}.  A principal ingredient is a Brownian
+sampler for binary processes satisfying a uniform response bound.  Its output
+is recovered from the asymptotic slopes of a deterministically reconstructed
+observation field.
+
+The sampler proof contains a stronger path-law statement than is needed merely
+to identify the final output.  If $W$ denotes the independent Brownian input,
+$Z(W)$ the reconstructed path field, and $\Psi(W)$ the binary output, then
+\begin{equation}\label{eq:path-law-intro}
+  \bigl(Z(W),\Psi(W)\bigr)
+  \ \stackrel{\mathrm d}{=}\
+  \bigl((tX_i+B_i(t))_{i,t},X\bigr),
+\end{equation}
+where $X$ has the target law and the Brownian motions $B_i$ are independent of
+one another and of $X$.  We take \eqref{eq:path-law-intro} as the sole input
+from the sampler construction and determine exactly how quickly the natural
+midpoint readout stabilizes.
+
+The distinction between a snapshot error and a future error is important.  At
+a fixed time $t$, one coordinate is decoded incorrectly with probability
+$\Phi(-\sqrt t/2)$.  The probability that it makes an error at some time after
+$t$ is twice as large:
+\begin{equation}\label{eq:factor-two-intro}
+  \P(T_i>t)=2\Phi\!\left(-\frac{\sqrt t}{2}\right).
+\end{equation}
+The second half of this probability comes from paths that are currently on the
+correct side of the threshold but later return to it.  Thus $T_i$ is a
+last-passage variable rather than a stopping time.
+
+Our main theorem identifies the entire marked law:
+\begin{equation}\label{eq:product-marking-intro}
+  \Law\bigl(X,(T_i)_{i\in I}\bigr)
+  =\Law(X)\otimes
+  \bigotimes_{i\in I}\GammaLaw\!\left(\frac12,8\right).
+\end{equation}
+Arbitrary dependence in the target process disappears from the stabilization
+marks.  The reason is the midpoint threshold: after a sign change determined
+by $X_i$, either target bit produces the same Brownian motion with drift
+$-1/2$.
+
+The proof is self-contained after \eqref{eq:path-law-intro}.  We record a
+Brownian last-passage lemma, derive the product marking, and then develop exact
+finite-size, extreme-value, and heterogeneous-clock consequences.  Standard
+background on Brownian hitting and last-passage identities may be found in
+\cite{KaratzasShreve1991,RevuzYor1999,BorodinSalminen2002}; background on
+extreme-value limits may be found in \cite{Resnick1987}.
+
+\subsection*{Provenance}
+The deterministic inversion, innovation representation, and path-law identity
+\eqref{eq:path-law-intro} are due to the OpenAI preprint
+\cite{OpenAI2026FUSF}, pinned to the October 8, 2026 repository
+commit identified in the bibliography.  The stabilization
+theorems and their consequences below are derived from that identity.
+
+\section{The sampler representation}
+
+Let $I$ be a finite or countable index set.  We isolate the consequence of the
+OpenAI sampler that is used throughout the paper.
+
+\begin{proposition}[OpenAI path representation]\label{prop:oai-input}
+Suppose that a probability law $\nu$ on $\{0,1\}^I$ satisfies the hypotheses of
+the Brownian sampling proposition in \cite[Section~4]{OpenAI2026FUSF}.  Let
+$W=(W_i)_{i\in I}$ be independent standard Brownian paths, let $Z(W)$ be the
+Borel solution of the sampler's deterministic inverse equation, and let
+$\Psi(W)$ be its binary slope readout.  There exist a random configuration
+$X\sim\nu$ and independent standard Brownian motions $(B_i)_{i\in I}$,
+independent of $X$, such that
+\begin{equation}\label{eq:oai-path-law}
+  \bigl(Z(W),\Psi(W)\bigr)
+  \ \stackrel{\mathrm d}{=}\
+  \bigl((tX_i+B_i(t))_{i\in I,\,t\ge0},X\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The cited proposition proves that independent Brownian input is transformed by
+$Z$ into the complete joint path law of the reference observations
+$Y_i(t)=tX_i+B_i(t)$.  Its slope readout is a Borel function of the path field,
+and, in the reference model, that readout equals $X$ almost surely.  Applying
+the same Borel readout to two path fields with the same law gives
+\eqref{eq:oai-path-law}.  See the proof of the proposition entitled
+``Sampling from independent Brownian paths'' in
+\cite[Section~4]{OpenAI2026FUSF}.
+\end{proof}
+
+For the free uniform spanning forest, the OpenAI preprint verifies the required
+uniform response estimate with Lipschitz constant $1/2$
+\cite[Section~4]{OpenAI2026FUSF}.  Nothing in our argument below otherwise uses
+spanning-forest structure.
+
+In view of Proposition~\ref{prop:oai-input}, it is enough to work in the
+reference model
+\begin{equation}\label{eq:reference-model}
+  Y_i(t)=tX_i+B_i(t),
+\end{equation}
+where $X$ has an arbitrary law on $\{0,1\}^I$ and the $B_i$ are independent of
+$X$.
+
+\begin{definition}[Midpoint readout and error supremum]\label{def:last-error}
+For $t\ge0$, define
+\begin{equation}\label{eq:midpoint-readout}
+  \widehat X_i(t)=\1\{Y_i(t)>t/2\}.
+\end{equation}
+The error-supremum time at coordinate $i$ is
+\begin{equation}\label{eq:last-error}
+  T_i=\sup\{s\ge0:\widehat X_i(s)\ne X_i\}.
+\end{equation}
+For a finite $A\subseteq I$, put
+\begin{equation}\label{eq:finite-stabilization}
+  T_A=\max_{i\in A}T_i.
+\end{equation}
+\end{definition}
+
+The supremum convention in \eqref{eq:last-error} is deliberate.  At a final
+threshold contact, the strict readout in \eqref{eq:midpoint-readout} can be
+correct for target bit $0$ and incorrect for target bit $1$.  In either case,
+all times strictly greater than $T_i$ are decoded correctly.
+
+\section{A Brownian last-passage identity}
+
+Write $\Phi$ for the standard normal distribution function and
+$\PhiBar=1-\Phi$.  Throughout, $\GammaLaw(\alpha,\theta)$ denotes the
+gamma distribution with shape $\alpha$ and scale $\theta$.
+
+\begin{lemma}[Exact last-passage law]\label{lem:last-passage}
+Let $B$ be standard Brownian motion and let $a>0$.  Define
+\begin{align}
+  L_a^{>} &= \sup\{s\ge0:B(s)-as>0\},\label{eq:L-strict}\\
+  L_a^{\ge} &= \sup\{s\ge0:B(s)-as\ge0\}.
+  \label{eq:L-nonstrict}
+\end{align}
+Both variables are finite almost surely and have the same distribution.  For
+$t\ge0$,
+\begin{equation}\label{eq:last-passage-cdf}
+  \P(L_a^{>}\le t)
+  =\P(L_a^{\ge}\le t)
+  =2\Phi(a\sqrt t)-1.
+\end{equation}
+Equivalently, if $G\sim N(0,1)$, then
+\begin{equation}\label{eq:last-passage-chi-square}
+  L_a^{>}\ \stackrel{\mathrm d}{=}\
+  L_a^{\ge}\ \stackrel{\mathrm d}{=}\frac{G^2}{a^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $R(s)=B(s)-as$.  Since $B(s)/s\to0$ almost surely, $R(s)<0$ for all
+sufficiently large $s$, so both last-passage times are finite.
+
+We first recall the hitting probability from a negative starting point.  If
+$R(0)=y<0$ and $\tau_0=\inf\{s\ge0:R(s)=0\}$, then
+\begin{equation}\label{eq:hitting-probability}
+  \P_y(\tau_0<\infty)=e^{2ay}.
+\end{equation}
+Indeed, $e^{2aR(s)}$ is a local martingale.  Stopping it on first hitting
+$0$ or $-m$, and then letting $m\to\infty$, gives
+\eqref{eq:hitting-probability}.  This is the standard one-sided hitting
+formula for Brownian motion with drift; see, for example,
+\cite[Chapter~3]{KaratzasShreve1991}.
+
+Fix $t>0$.  Conditional on $R(t)=y<0$, a future visit to the nonnegative
+half-line has probability $e^{2ay}$.  If $y>0$, a future positive value occurs
+with probability one by continuity.  Starting from $y=0$, the positive
+half-line is regular for Brownian motion with drift, so a future positive value
+again occurs with probability one.  The distinction at $y=0$ is immaterial in
+any case because $R(t)$ has a continuous distribution.  The same calculation
+therefore applies to the strict and non-strict last-passage times:
+\begin{equation}\label{eq:last-passage-tail-decomp}
+  \P(L_a^{\diamond}>t)
+  =\P(R(t)\ge0)
+   +\E\!\left[e^{2aR(t)};R(t)<0\right],
+  \qquad \diamond\in\{>,\ge\}.
+\end{equation}
+Now $R(t)\sim N(-at,t)$, so
+\begin{equation}\label{eq:first-half-tail}
+  \P(R(t)\ge0)=\Phi(-a\sqrt t).
+\end{equation}
+Completing the square in the second term gives
+\begin{align}
+  \E\!\left[e^{2aR(t)};R(t)<0\right]
+  & =\int_{-\infty}^{0}
+  \frac{1}{\sqrt{2\pi t}}
+  \exp\!\left(2ay-\frac{(y+at)^2}{2t}\right)\dd y\notag\\
+  & =\int_{-\infty}^{0}
+  \frac{1}{\sqrt{2\pi t}}
+  \exp\!\left(-\frac{(y-at)^2}{2t}\right)\dd y\notag\\
+  & =\Phi(-a\sqrt t).
+  \label{eq:second-half-tail}
+\end{align}
+Thus
+\begin{equation}\label{eq:last-passage-tail}
+  \P(L_a^{\diamond}>t)=2\Phi(-a\sqrt t),
+\end{equation}
+which is equivalent to \eqref{eq:last-passage-cdf}.  Finally,
+\[
+  \P(G^2/a^2\le t)=\P(|G|\le a\sqrt t)=2\Phi(a\sqrt t)-1,
+\]
+proving \eqref{eq:last-passage-chi-square}.
+\end{proof}
+
+\begin{remark}[Time inversion]\label{rem:time-inversion}
+Lemma~\ref{lem:last-passage} also follows immediately from Brownian time
+inversion and the reflection principle.  If
+$\widetilde B(u)=uB(1/u)$, then $\widetilde B$ is Brownian motion, and
+\[
+ \{L_a^{>}\le t\}
+ =\left\{\sup_{0\le u\le1/t}\widetilde B(u)\le a\right\}.
+\]
+The reflection principle then gives
+$2\Phi(a\sqrt t)-1$.  See \cite{RevuzYor1999,BorodinSalminen2002} for
+classical formulations of these identities.
+\end{remark}
+
+\section{Exact stabilization and independent marking}
+
+\begin{theorem}[Exact product marking]\label{thm:main}
+Let $I$ be finite or countable, let $X$ have an arbitrary probability law on
+$\{0,1\}^I$, and let $(B_i)_{i\in I}$ be independent standard Brownian
+motions independent of $X$.  Define $Y$, $\widehat X$, and $T_i$ by
+\eqref{eq:reference-model}, \eqref{eq:midpoint-readout}, and
+\eqref{eq:last-error}.  Then every $T_i$ is finite almost surely and
+\begin{equation}\label{eq:main-product-law}
+  \Law\bigl(X,(T_i)_{i\in I}\bigr)
+  =\Law(X)\otimes
+  \bigotimes_{i\in I}\GammaLaw\!\left(\frac12,8\right).
+\end{equation}
+Equivalently, conditionally on the entire configuration $X$, the variables
+$T_i$ are independent and
+\begin{equation}\label{eq:Ti-law}
+  T_i\ \stackrel{\mathrm d}{=}\ 4G_i^2,
+  \qquad G_i\sim N(0,1).
+\end{equation}
+In particular, for every finite $A\subseteq I$ and every family
+$(t_i)_{i\in A}$ of nonnegative numbers,
+\begin{equation}\label{eq:joint-cdf}
+  \P\!\left(T_i\le t_i\ \text{for all }i\in A\mid X\right)
+  =\prod_{i\in A}
+  \left[1-2\Phi\!\left(-\frac{\sqrt{t_i}}2\right)\right]
+  \quad\text{almost surely}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Condition on $X$ and define
+\begin{equation}\label{eq:signed-brownian}
+  \widetilde B_i(t)=(1-2X_i)B_i(t).
+\end{equation}
+For each fixed value of $X$, this is only a deterministic coordinatewise sign
+change.  Product Wiener measure is invariant under these sign changes.  Hence,
+conditionally on $X$, the paths $\widetilde B_i$ are independent standard
+Brownian motions, with a conditional law not depending on $X$.  It follows in
+particular that the entire path field $(\widetilde B_i)_{i\in I}$ is
+independent of $X$.
+
+The signed margin is
+\begin{equation}\label{eq:signed-margin}
+  R_i(t)=(1-2X_i)\bigl(Y_i(t)-t/2\bigr)
+        =\widetilde B_i(t)-t/2.
+\end{equation}
+If $X_i=0$, then coordinate $i$ is decoded incorrectly exactly when
+$R_i(t)>0$.  If $X_i=1$, it is decoded incorrectly exactly when
+$R_i(t)\ge0$.  Thus, conditionally on $X$, $T_i$ is either
+$L_{1/2}^{>}$ or $L_{1/2}^{\ge}$ applied to the independent path
+$\widetilde B_i$.  Lemma~\ref{lem:last-passage} shows that both choices have
+the same distribution,
+\[
+  T_i\stackrel{\mathrm d}{=}\frac{G_i^2}{(1/2)^2}=4G_i^2.
+\]
+The conditional joint law is therefore the same product law for every value of
+$X$.  This proves independence from $X$, coordinate independence, and
+\eqref{eq:joint-cdf}.  Since $4G_i^2$ is gamma with shape $1/2$ and scale
+$8$, \eqref{eq:main-product-law} follows.
+\end{proof}
+
+\begin{corollary}[OpenAI sampler]\label{cor:oai-sampler}
+Under the hypotheses and notation of Proposition~\ref{prop:oai-input}, set
+$X=\Psi(W)$ and define the continuous-time readout
+\begin{equation}\label{eq:sampler-online-readout}
+  \widehat X_i(t)=\1\{Z_i(W)(t)>t/2\}.
+\end{equation}
+The error-supremum field of \eqref{eq:sampler-online-readout} satisfies
+\eqref{eq:main-product-law}.  In particular, this holds for the free uniform
+spanning forest sampler of \cite{OpenAI2026FUSF}.
+\end{corollary}
+
+\begin{proof}
+This is the transfer of Theorem~\ref{thm:main} through the joint path-law
+identity \eqref{eq:oai-path-law}.
+\end{proof}
+
+\subsection{Bayes benchmark and information accounting}
+
+The midpoint decoder uses only the single coordinate $Y_i(t)$.  The full
+observation vector can exploit dependence in the target law and can only improve
+snapshot decoding.  The following identity records the corresponding exact
+information budget.  Entropies are measured in nats.
+
+\begin{proposition}[Bayes benchmark and entropy--MMSE identity]
+\label{prop:entropy-mmse}
+Assume that $I$ is finite.  Let
+\begin{equation}\label{eq:posterior-mean}
+  M_i(t)=\E[X_i\mid Y(t)],\qquad i\in I,
+\end{equation}
+and let
+$\widehat X_i^{\mathrm{Bayes}}(t)=\1\{M_i(t)\ge 1/2\}$, with either
+choice allowed on ties.  Then, for every $i$ and $t>0$,
+\begin{equation}\label{eq:bayes-benchmark}
+  \P\bigl(\widehat X_i^{\mathrm{Bayes}}(t)\ne X_i\bigr)
+  \le \P\bigl(\widehat X_i(t)\ne X_i\bigr)
+  =\Phi\!\left(-\frac{\sqrt t}{2}\right).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:entropy-mmse}
+  H(X)=\frac12\int_0^\infty
+  \sum_{i\in I}\E\bigl[(X_i-M_i(t))^2\bigr] \,\dd t.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first inequality is the optimality of the posterior-majority rule among all
+measurable decisions based on $Y(t)$.  The midpoint rule is one such decision.
+Conditionally on either value of $X_i$, its error event is a centered Gaussian
+tail of size $t/2$, which gives the equality in
+\eqref{eq:bayes-benchmark}.
+
+For the second assertion, $Y(t)/\sqrt t$ has the same law as
+$\sqrt t\,X+G$, where $G$ is a standard Gaussian vector independent of $X$.
+The vector I--MMSE identity therefore gives
+\begin{equation}\label{eq:immse-derivative}
+  \frac{\dd}{\dd t}I(X;Y(t))
+  =\frac12\sum_{i\in I}\E\bigl[(X_i-M_i(t))^2\bigr]
+\end{equation}
+for almost every $t>0$; see \cite{GuoShamaiVerdu2005}.  At $t=0$ the
+mutual information is zero.  As $t\to\infty$, the coordinatewise midpoint
+decoder recovers the finite vector $X$ with error probability tending to zero,
+so Fano's inequality gives $H(X\mid Y(t))\to0$.  Hence
+$I(X;Y(t))\to H(X)$.  Integrating \eqref{eq:immse-derivative} proves
+\eqref{eq:entropy-mmse}.
+\end{proof}
+
+\begin{remark}[What the exact marking does and does not optimize]
+The product-gamma law describes the midpoint decoder.  Dependence in $X$ can
+make the full Bayes decoder in \eqref{eq:bayes-benchmark} strictly better at a
+fixed time.  Its pathwise last-error law need not be a product law and is not
+identified here.  Thus Theorem~\ref{thm:main} is a universal benchmark rather
+than an assertion that the midpoint rule is globally Bayes-optimal.
+\end{remark}
+
+\begin{remark}[Why the midpoint is exact]\label{rem:midpoint}
+For a threshold $\alpha t$ with $0<\alpha<1$, the two target bits yield
+different drift magnitudes:
+\begin{equation}\label{eq:off-midpoint}
+  T_i\mid\{X_i=0\}\ \stackrel{\mathrm d}{=}\frac{G^2}{\alpha^2},
+  \qquad
+  T_i\mid\{X_i=1\}\ \stackrel{\mathrm d}{=}
+  \frac{G^2}{(1-\alpha)^2}.
+\end{equation}
+Only at $\alpha=1/2$ do these conditional laws coincide.  The independence in
+\eqref{eq:main-product-law} is therefore a genuine midpoint symmetry.
+\end{remark}
+
+\section{Finite-set laws and terminal defects}
+
+Define
+\begin{equation}\label{eq:F-and-q}
+  F(t)=2\Phi(\sqrt t/2)-1,
+  \qquad
+  q(t)=1-F(t)=2\Phi(-\sqrt t/2).
+\end{equation}
+
+\begin{corollary}[Exact finite-set stabilization]\label{cor:finite-set}
+For a finite $A\subseteq I$ with $|A|=M$,
+\begin{equation}\label{eq:max-cdf}
+  \P(T_A\le t\mid X)=\P(T_A\le t)=F(t)^M,
+  \qquad t\ge0.
+\end{equation}
+The one-coordinate density and Laplace transform are
+\begin{equation}\label{eq:scalar-density-laplace}
+  f_T(t)=\frac{e^{-t/8}}{\sqrt{8\pi t}},\quad t>0,
+  \qquad
+  \E e^{-sT}=(1+8s)^{-1/2},\quad s\ge0.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:scalar-moments}
+  \E T=4,
+  \qquad
+  \Var(T)=32.
+\end{equation}
+The maximum $T_A$ has density
+\begin{equation}\label{eq:max-density}
+  f_{T_A}(t)=M F(t)^{M-1}\frac{e^{-t/8}}{\sqrt{8\pi t}},
+  \qquad t>0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Equation \eqref{eq:max-cdf} follows from Theorem~\ref{thm:main}.  The remaining
+formulas follow by differentiating $F$ and using the standard gamma transform.
+\end{proof}
+
+At time $t$, call coordinate $i$ a \emph{remaining terminal defect} if it will
+be decoded incorrectly at some time strictly greater than $t$.  Equivalently,
+it is a defect when $T_i>t$.
+
+\begin{corollary}[Exact defect count]\label{cor:defect-count}
+For finite $A\subseteq I$, define
+\begin{equation}\label{eq:defect-count}
+  N_A(t)=\sum_{i\in A}\1\{T_i>t\}.
+\end{equation}
+Conditionally on $X$, and hence also unconditionally,
+\begin{equation}\label{eq:binomial-defects}
+  N_A(t)\sim\operatorname{Bin}(|A|,q(t)).
+\end{equation}
+In contrast, the number of coordinates decoded incorrectly at the single
+snapshot time $t>0$ is binomial with parameter $q(t)/2$.
+\end{corollary}
+
+\begin{proof}
+The first assertion follows from the independent marking theorem.  For a
+snapshot error, either target bit requires a centered normal fluctuation of
+magnitude at least $t/2$, so the conditional error probability is
+$\Phi(-\sqrt t/2)=q(t)/2$.  Conditional independence follows from the
+independence of the Brownian coordinates.
+\end{proof}
+
+Thus the factor of two in \eqref{eq:factor-two-intro} is exact: among the paths
+that will err after time $t$, half are already in error at time $t$, while half
+are currently correct and later return across the threshold.
+
+\begin{corollary}[Configuration-selected coordinates]\label{cor:random-set}
+Let $A=A(X)$ be an almost surely finite subset of $I$ selected measurably from
+the sampled configuration.  Then
+\begin{equation}\label{eq:random-set-cdf}
+  \P(T_{A(X)}\le t\mid X)=F(t)^{|A(X)|}
+  \quad\text{almost surely}.
+\end{equation}
+More generally, conditionally on $X$, the marks attached to the selected
+coordinates remain independent $\GammaLaw(1/2,8)$ variables.
+\end{corollary}
+
+\begin{proof}
+Condition on $X$ and apply the product law in Theorem~\ref{thm:main} to the
+now deterministic finite set $A(X)$.
+\end{proof}
+
+\subsection{Exact confidence horizons}
+
+\begin{corollary}[Exact and elementary horizons]\label{cor:horizons}
+Fix $M\ge1$ and $0<\delta<1$.  The unique time $t_{M,\delta}$ satisfying
+$\P(T_A\le t_{M,\delta})=1-\delta$ for $|A|=M$ is
+\begin{equation}\label{eq:exact-horizon}
+  t_{M,\delta}
+  =4\left[
+  \Phi^{-1}\!\left(
+    \frac{1+(1-\delta)^{1/M}}{2}
+  \right)\right]^2.
+\end{equation}
+The simpler sufficient condition
+\begin{equation}\label{eq:simple-horizon}
+  t\ge8\log(M/\delta)
+\end{equation}
+implies $\P(T_A\le t)\ge1-\delta$.
+\end{corollary}
+
+\begin{proof}
+Equation \eqref{eq:exact-horizon} is obtained by solving $F(t)^M=1-\delta$.
+The Gaussian Chernoff bound
+$2\Phi(-x)\le e^{-x^2/2}$ for $x\ge0$ gives $q(t)\le e^{-t/8}$.
+Therefore
+\[
+  \P(T_A>t)\le Mq(t)\le Me^{-t/8},
+\]
+which proves \eqref{eq:simple-horizon}.
+\end{proof}
+
+\section{Extreme stabilization times}
+
+For $M\ge2$, let
+\begin{equation}\label{eq:bM}
+  b_M=8\log M-4\log\log M-4\log\pi.
+\end{equation}
+All logarithms are natural.
+
+\begin{theorem}[Poisson extremes, Gumbel law, and terminal defects]\label{thm:gumbel}
+Let $T_1,\dots,T_M$ be the stabilization marks on any $M$ prescribed
+coordinates, let $T_M^{\max}=\max_{1\le i\le M}T_i$, and define the point
+process
+\begin{equation}\label{eq:extreme-point-process}
+  \Xi_M=\sum_{i=1}^M\delta_{(T_i-b_M)/8}.
+\end{equation}
+Then $\Xi_M$ converges vaguely in distribution to a Poisson point process on
+$\R$ with intensity $e^{-x}\,\dd x$.  In particular, for every $x\in\R$,
+\begin{equation}\label{eq:gumbel-limit}
+  \P\!\left(\frac{T_M^{\max}-b_M}{8}\le x\right)
+  \longrightarrow \exp(-e^{-x}).
+\end{equation}
+At the same scale, the remaining terminal-defect count satisfies
+\begin{equation}\label{eq:poisson-defect-limit}
+  N_M(b_M+8x)
+  \ \xrightarrow{\mathrm d}\
+  \operatorname{Pois}(e^{-x}),
+\end{equation}
+where $N_M(t)=\sum_{i=1}^M\1\{T_i>t\}$.
+
+The convergence in \eqref{eq:gumbel-limit} holds in every fixed moment.  In
+particular,
+\begin{align}
+  \E T_M^{\max}
+  &=b_M+8\gamma+o(1),\label{eq:mean-max}\\
+  \Var(T_M^{\max})
+  &=\frac{32\pi^2}{3}+o(1),
+  \label{eq:variance-max}
+\end{align}
+where $\gamma$ is Euler's constant.
+\end{theorem}
+
+\begin{proof}
+The normal-tail expansion gives
+\begin{equation}\label{eq:q-asymptotic}
+  q(t)
+  =\sqrt{\frac{8}{\pi t}}e^{-t/8}
+   \left(1-\frac4t+O(t^{-2})\right)
+  \qquad(t\to\infty).
+\end{equation}
+For fixed $x$, put $t_M(x)=b_M+8x$.  From \eqref{eq:bM},
+\begin{equation}\label{eq:centering-identity}
+  M e^{-b_M/8}=\sqrt{\pi\log M}.
+\end{equation}
+Combining \eqref{eq:q-asymptotic} and \eqref{eq:centering-identity} yields
+\begin{equation}\label{eq:tail-intensity-limit}
+  Mq(t_M(x))\longrightarrow e^{-x}.
+\end{equation}
+More generally, the measures
+\[
+  M\,\Law\!\left(\frac{T_1-b_M}{8}\right)
+\]
+converge vaguely on sets bounded below to the measure with density
+$e^{-x}\,\dd x$.  The triangular array is infinitesimal, so the standard
+Poisson convergence theorem for empirical point processes gives
+$\Xi_M\Rightarrow\operatorname{PPP}(e^{-x}\,\dd x)$; see
+\cite[Chapter~5]{Resnick1987}.  Since $q(t_M(x))\to0$, the exact formula
+\[
+  \P(T_M^{\max}\le t_M(x))=(1-q(t_M(x)))^M
+\]
+gives \eqref{eq:gumbel-limit}.  The exact binomial law
+\[
+  N_M(t_M(x))\sim\operatorname{Bin}(M,q(t_M(x)))
+\]
+and \eqref{eq:tail-intensity-limit} give
+\eqref{eq:poisson-defect-limit}.
+
+For completeness, we verify the uniform integrability needed for moment
+convergence.  Mills-ratio bounds imply constants $0<c<C<\infty$ such that
+\begin{equation}\label{eq:two-sided-q-bound}
+  c\frac{e^{-t/8}}{\sqrt{1+t}}
+  \le q(t)\le
+  C\frac{e^{-t/8}}{\sqrt{1+t}},
+  \qquad t\ge0.
+\end{equation}
+Write $V_M=(T_M^{\max}-b_M)/8$.  For $x\ge0$ and all sufficiently large $M$,
+\begin{equation}\label{eq:right-tail-UI}
+  \P(V_M>x)
+  \le Mq(b_M+8x)
+  \le C_1e^{-x}.
+\end{equation}
+For $0\le x\le b_M/16$, the lower bound in
+\eqref{eq:two-sided-q-bound} gives
+\begin{equation}\label{eq:left-tail-UI-one}
+  \P(V_M<-x)
+  \le \exp\{-Mq(b_M-8x)\}
+  \le \exp\{-c_1e^x\}.
+\end{equation}
+For $b_M/16\le x\le b_M/8$, monotonicity gives
+\begin{equation}\label{eq:left-tail-UI-two}
+  \P(V_M<-x)
+  \le \exp\{-Mq(b_M/2)\}
+  \le \exp\{-c_2M^{1/2}/\sqrt{\log M}\}.
+\end{equation}
+For $x>b_M/8$, the probability is zero because stabilization times are
+nonnegative.  The bounds \eqref{eq:right-tail-UI}--\eqref{eq:left-tail-UI-two}
+imply uniform integrability of every fixed power of $|V_M|$.  Hence the moments
+converge to those of a standard Gumbel random variable, whose mean and variance
+are $\gamma$ and $\pi^2/6$, respectively.  This proves
+\eqref{eq:mean-max}--\eqref{eq:variance-max}.
+\end{proof}
+
+\begin{remark}[Interpretation of the centering]\label{rem:centering}
+The term $8\log M$ comes from the exponential factor $e^{-t/8}$ in the gamma
+tail.  The correction $-4\log\log M$ comes from its $t^{-1/2}$ prefactor, and
+$-4\log\pi$ fixes the limiting Poisson intensity to be $e^{-x}$.
+\end{remark}
+
+\section{Unequal rates and deterministic clocks}
+
+The product marking persists when different coordinates are observed at
+different deterministic speeds.
+
+\begin{proposition}[Unequal constant rates]\label{prop:rates}
+Let $r_i>0$ and consider
+\begin{equation}\label{eq:rate-model}
+  Y_i(t)=r_itX_i+\sqrt{r_i}\,B_i(t),
+  \qquad
+  \widehat X_i(t)=\1\{Y_i(t)>r_it/2\}.
+\end{equation}
+Let $T_i^{(r)}$ be the corresponding last-error time.  Conditionally on $X$,
+the variables $T_i^{(r)}$ are independent and
+\begin{equation}\label{eq:rate-law}
+  T_i^{(r)}\ \stackrel{\mathrm d}{=}\frac4{r_i}G_i^2.
+\end{equation}
+Therefore, for finite $A\subseteq I$,
+\begin{equation}\label{eq:rate-product-cdf}
+  \P\!\left(T_i^{(r)}\le t_i\ \text{for all }i\in A\mid X\right)
+  =\prod_{i\in A}
+  \left[1-2\Phi\!\left(-\frac{\sqrt{r_it_i}}2\right)\right].
+\end{equation}
+The conditional law again does not depend on $X$.
+\end{proposition}
+
+\begin{proof}
+After the sign change from Theorem~\ref{thm:main}, divide the signed margin by
+$\sqrt{r_i}$.  The result is standard Brownian motion with drift
+$-\sqrt{r_i}/2$.  Lemma~\ref{lem:last-passage} gives
+\eqref{eq:rate-law} and hence \eqref{eq:rate-product-cdf}.
+\end{proof}
+
+\begin{proposition}[Deterministic observation clocks]\label{prop:clocks}
+For each $i$, let $\kappa_i:[0,\infty)\to[0,\infty)$ be continuous, strictly
+increasing, unbounded, and satisfy $\kappa_i(0)=0$.  Consider
+\begin{equation}\label{eq:clock-model}
+  Y_i(t)=\kappa_i(t)X_i+B_i(\kappa_i(t)),
+  \qquad
+  \widehat X_i(t)=\1\{Y_i(t)>\kappa_i(t)/2\}.
+\end{equation}
+Then, conditionally on $X$, the physical last-error times are independent and
+satisfy
+\begin{equation}\label{eq:clock-transform}
+  T_i^{(\kappa)}\ \stackrel{\mathrm d}{=}
+  \kappa_i^{-1}(4G_i^2).
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:clock-product-cdf}
+  \P\!\left(T_i^{(\kappa)}\le t_i\ \text{for all }i\in A\mid X\right)
+  =\prod_{i\in A}
+  \left[1-2\Phi\!\left(-\frac{\sqrt{\kappa_i(t_i)}}2\right)\right].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In intrinsic time $u=\kappa_i(t)$, the model is exactly the unit-rate model of
+Theorem~\ref{thm:main}.  Applying the inverse deterministic clock gives
+\eqref{eq:clock-transform} and \eqref{eq:clock-product-cdf}.
+\end{proof}
+
+\subsection{A quantitative terminal-profile transfer}
+
+For a finite heterogeneous array, set
+\begin{equation}\label{eq:heterogeneous-q}
+  q_{n,i}(t)=2\Phi\!\left(-\frac{\sqrt{r_{n,i}t}}2\right),
+  \qquad
+  \Lambda_n(t)=\sum_iq_{n,i}(t),
+  \qquad
+  q_n^*(t)=\max_iq_{n,i}(t).
+\end{equation}
+
+\begin{proposition}[Quantitative Poisson transfer]\label{prop:poisson-transfer}
+Let $T_n^{\max}$ be the maximum stabilization time in a finite array with rates
+$r_{n,i}$.  For every $t$ with $q_n^*(t)<1$,
+\begin{equation}\label{eq:log-error-bound}
+  0\le
+  -\log\P(T_n^{\max}\le t)-\Lambda_n(t)
+  \le
+  \frac{\sum_iq_{n,i}(t)^2}{2(1-q_n^*(t))}.
+\end{equation}
+In particular, if for every fixed $x$,
+\begin{equation}\label{eq:heterogeneous-assumptions}
+  q_n^*(t_n(x))\to0,
+  \qquad
+  \Lambda_n(t_n(x))\to\Lambda(x)<\infty,
+\end{equation}
+then
+\begin{equation}\label{eq:heterogeneous-profile}
+  \P(T_n^{\max}\le t_n(x))\longrightarrow e^{-\Lambda(x)}.
+\end{equation}
+At the same time, the number of coordinates with a future error after
+$t_n(x)$ converges to $\operatorname{Pois}(\Lambda(x))$.
+\end{proposition}
+
+\begin{proof}
+The exact product formula gives
+\[
+  \P(T_n^{\max}\le t)=\prod_i(1-q_{n,i}(t)).
+\]
+For $0\le z<1$,
+\begin{equation}\label{eq:log-elementary}
+  0\le-\log(1-z)-z
+  =\sum_{k\ge2}\frac{z^k}{k}
+  \le\frac{z^2}{2(1-z)}.
+\end{equation}
+Summing \eqref{eq:log-elementary} proves \eqref{eq:log-error-bound}.  Under
+\eqref{eq:heterogeneous-assumptions},
+\[
+  \sum_iq_{n,i}(t_n(x))^2
+  \le q_n^*(t_n(x))\Lambda_n(t_n(x))\to0,
+\]
+which proves \eqref{eq:heterogeneous-profile}.  The Poisson convergence is the
+standard law-of-small-numbers consequence for independent Bernoulli defects;
+Le Cam's inequality gives total-variation error at most
+$\sum_i q_{n,i}(t_n(x))^2$ \cite{LeCam1960}.
+\end{proof}
+
+\section{Boundary, filtration, and infinite-coordinate issues}
+
+\subsection{The final threshold contact}
+Almost surely, the signed margin in \eqref{eq:signed-margin} equals zero at its
+last boundary contact.  With the strict decoder convention, a target-$0$
+coordinate is correct at that contact, whereas a target-$1$ coordinate is
+incorrect.  Definition~\ref{def:last-error} avoids any ambiguity: every time
+strictly greater than $T_i$ is correct, and the strict and non-strict
+last-passage functionals have the same law by Lemma~\ref{lem:last-passage}.
+
+\subsection{The error-supremum time is not a stopping time}
+Let $R(t)=B(t)-t/2$ and let $T$ be its last visit to the nonnegative half-line
+(or its last positive time; the conditional formula is the same).  With
+$\cF_t=\sigma(R(s):0\le s\le t)$, the hitting formula
+\eqref{eq:hitting-probability} gives
+\begin{equation}\label{eq:conditional-certificate}
+  \P(T\le t\mid\cF_t)
+  =\1\{R(t)<0\}\bigl(1-e^{R(t)}\bigr).
+\end{equation}
+This conditional probability takes values strictly between $0$ and $1$ with
+positive probability.  Hence $\{T\le t\}$ is not $\cF_t$-measurable, and $T$
+is not a stopping time.  The exact horizons in
+Corollary~\ref{cor:horizons} are therefore probabilistic certification times,
+not pathwise online certificates.
+
+\subsection{No common finite time on infinitely many equal-rate coordinates}
+If $I$ is countably infinite and all coordinates have unit rate, then every
+$T_i$ is finite almost surely, but
+\begin{equation}\label{eq:infinite-supremum}
+  \sup_{i\in I}T_i=\infty
+  \quad\text{almost surely}.
+\end{equation}
+Indeed, for every finite $t$, $F(t)<1$, so the probability that all infinitely
+many independent stabilization marks are at most $t$ is zero.  Taking a
+countable union over integer $t$ proves \eqref{eq:infinite-supremum}.
+
+\subsection{Observation time is not a coding radius}
+The variable $T_i$ is defined after the reconstructed path $Z(W)$ has been
+formed.  It measures how long that path must be observed before the midpoint
+readout is permanently correct.  It does not bound the spatial radius, the
+number of IID labels, or the amount of input information needed to determine
+$Z_i(W)(t)$ or $\Psi_i(W)$.  In particular, none of the results above asserts
+that the OpenAI factor map is finitary or supplies a tail estimate for a coding
+radius.  Those are separate locality questions about the deterministic inverse
+map.
+
+\subsection{Continuous and discrete inspection are different}
+The law obtained here concerns the continuous-time readout
+$t\mapsto\1\{Z_i(t)>t/2\}$.  If one inspects the sampler only at integer times,
+the last observed error is bounded above by $T_i$ but has a different
+lattice-valued distribution.  The asymptotic slope readout in
+\cite{OpenAI2026FUSF} needs only integer times; the exact stabilization law
+uses the full reconstructed continuous path.
+
+\section{Concluding remarks}
+
+The OpenAI construction supplies an exact observation representation, while
+the midpoint rule turns the two target states into the same negative-drift
+Brownian last-passage problem.  This yields more than a marginal tail estimate:
+it produces an independent gamma marking of the entire sampled configuration.
+For a finite family, permanent stabilization is the zero-defect event in an
+exact binomial process.  The Gumbel law is consequently the zero-count limit of
+an explicit Poisson terminal-defect field.
+
+The exact midpoint marking is insensitive to the dependence structure of the
+sampled binary process.  Dependence re-enters through the full posterior and
+the entropy identity of Proposition~\ref{prop:entropy-mmse}.  All
+model-specific work is confined to establishing the Brownian sampler
+representation.  Once that representation holds, the observation-time
+stabilization law, its extreme-value point process, and its deterministic-clock
+extensions are universal; locality properties of the factor map remain a
+separate problem.
+
+\begin{thebibliography}{99}
+\bibitem{BLPS2001}
+I. Benjamini, R. Lyons, Y. Peres, and O. Schramm,
+\emph{Uniform spanning forests}, Ann. Probab. \textbf{29} (2001), 1--65.
+\href{https://doi.org/10.1214/aop/1008956321}{doi:10.1214/aop/1008956321}.
+
+\bibitem{LyonsPeres2016}
+R. Lyons and Y. Peres,
+\emph{Probability on Trees and Networks}, Cambridge University Press, 2016.
+\url{https://pages.iu.edu/~rdlyons/}.
+
+\bibitem{OpenAI2026FUSF}
+OpenAI,
+\emph{The free uniform spanning forest is a factor of IID}, preprint, September 2026.
+Source pinned to commit \texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}:
+\url{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-free-uniform-spanning-forest-is-a-factor-of-IID-September-25-2026}.
+
+\bibitem{KaratzasShreve1991}
+I. Karatzas and S. E. Shreve,
+\emph{Brownian Motion and Stochastic Calculus}, 2nd ed., Springer, 1991.
+\href{https://doi.org/10.1007/978-1-4612-0949-2}{doi:10.1007/978-1-4612-0949-2}.
+
+\bibitem{RevuzYor1999}
+D. Revuz and M. Yor,
+\emph{Continuous Martingales and Brownian Motion}, 3rd ed., Springer, 1999.
+\href{https://doi.org/10.1007/978-3-662-06400-9}{doi:10.1007/978-3-662-06400-9}.
+
+\bibitem{BorodinSalminen2002}
+A. N. Borodin and P. Salminen,
+\emph{Handbook of Brownian Motion---Facts and Formulae}, 2nd ed., Birkh\"auser, 2002.
+\href{https://doi.org/10.1007/978-3-0348-8163-0}{doi:10.1007/978-3-0348-8163-0}.
+
+\bibitem{Resnick1987}
+S. I. Resnick,
+\emph{Extreme Values, Regular Variation, and Point Processes}, Springer, 1987.
+\href{https://doi.org/10.1007/978-0-387-75953-1}{doi:10.1007/978-0-387-75953-1}.
+
+\bibitem{LeCam1960}
+L. Le Cam,
+\emph{An approximation theorem for the Poisson binomial distribution},
+Pacific J. Math. \textbf{10} (1960), 1181--1197.
+\href{https://doi.org/10.2140/pjm.1960.10.1181}{doi:10.2140/pjm.1960.10.1181}.
+
+\bibitem{GuoShamaiVerdu2005}
+D. Guo, S. Shamai, and S. Verd\'u,
+\emph{Mutual information and minimum mean-square error in Gaussian channels},
+IEEE Trans. Inform. Theory \textbf{51} (2005), 1261--1282.
+\href{https://doi.org/10.1109/TIT.2005.844072}{doi:10.1109/TIT.2005.844072}.
+\end{thebibliography}
+
+\end{document}
