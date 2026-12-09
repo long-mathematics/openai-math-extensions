@@ -97,3 +97,5 @@ tests/                      repository regression tests
 ## License
 
 Repository-authored code and documentation are available under the [MIT License](LICENSE). Individual manuscript copyright remains with the author. OpenAI manuscripts are cited as external sources and are not vendored here.
+
+[October 2026 research sources and verification code](research/2026-10/README.md).

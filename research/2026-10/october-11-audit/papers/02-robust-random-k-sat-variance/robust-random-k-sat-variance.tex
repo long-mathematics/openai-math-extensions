@@ -1,0 +1,1130 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={A Robust Linear Upper Bound for the Variance of Random k-SAT Hitting Times},
+  pdfauthor={Christopher D. Long}
+}
+
+\allowdisplaybreaks
+\setlist{nosep}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\SAT}{SAT}
+
+\title{A Robust Linear Upper Bound for the Variance\\
+of Random \texorpdfstring{$k$}{k}-SAT Hitting Times}
+\author{Christopher D. Long\\\small \texttt{galizur@gmail.com}}
+\date{October 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix an integer $k\ge 3$.  For each $n$, consider an independent, not
+necessarily identically distributed stream of proper signed $k$-clauses on
+$n$ Boolean variables.  Suppose that every clause law is bounded above and
+below, pointwise, by fixed constant multiples of the uniform proper-clause
+law.  We prove that the first unsatisfiable prefix $H_n$ satisfies
+\[
+    \Var(H_n)=O(n),
+\]
+uniformly over all such streams.  The same bound holds for $H_n$ clipped at
+any fixed linear time horizon.  The argument robustifies the clause-omission
+and root-test method developed for uniform random $k$-SAT and the killing
+potential introduced for the sharp three-literal variance bound.  The main
+new ingredients are a general-$k$ potential inequality with exponent
+$k/(k-1)$ and a conditional-density analysis showing that nonuniform root
+tests contribute only an exponential factor in a root-incidence count with
+uniformly bounded exponential moments.  No stationarity in the clause laws
+is required.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Let $x_1,\dots,x_n$ be Boolean variables.  A \emph{proper signed
+$k$-clause} is a disjunction of $k$ literals on $k$ distinct variables.
+In the classical random $k$-SAT process, independent clauses are sampled
+uniformly with replacement, and one studies the first prefix whose
+conjunction is unsatisfiable.  Sharp threshold phenomena for random
+$k$-SAT originate in the work of \citet{Friedgut1999}; quantitative lower
+bounds on the width of the uniform transition were obtained by
+\citet{Wilson2002}.  Recent work of \citet{Carenini2026Scaling} and
+\citet{Carenini2026Polynomial} gives substantially sharper scaling-window
+bounds and establishes the fixed-$k$ satisfiability conjecture.
+
+The fluctuation problem for the first unsatisfiable prefix is finer than the
+existence or width of a threshold.  In the uniform proper-clause model,
+\citet{OpenAI2026KSATVariance} proved variance $\Theta_k(n)$ for fixed
+$k\ge4$ and an $O(n\log n)$ upper bound for $k=3$.  The logarithmic loss in
+the three-literal case was subsequently removed in
+\citet{OpenAI2026ThreeSATVariance}, yielding variance $\Theta(n)$.  Their
+upper-bound arguments combine coordinate omission, necessary tests obtained
+by flipping variables of a deleted clause, and an occupation estimate for a
+potential defined on the surviving assignment set.  Both OpenAI manuscripts
+are cited in the bibliography at the fixed repository commit
+\texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}.
+
+The purpose of this paper is to show that the linear upper bound is stable
+under bounded, time-dependent perturbations of the complete clause law.
+The clause stream may be nonstationary, its variable and sign choices may
+exhibit arbitrary dependence within a clause, and different times may use
+different distributions.  Independence \emph{between} clause times is
+retained.  The only structural assumption is a two-sided pointwise density
+bound relative to the uniform proper-clause law.
+
+\subsection{Model and main result}
+
+Let $\cC_{n,k}$ denote the set of proper signed $k$-clauses on
+$x_1,\dots,x_n$, and let $U_{n,k}$ be the uniform probability measure on
+$\cC_{n,k}$:
+\[
+    U_{n,k}(C)=\frac{1}{2^k\binom nk}
+    \qquad(C\in\cC_{n,k}).
+\]
+For every $n$, let $C_1,C_2,\dots$ be independent clauses, where $C_j$ has
+law $\mu_{n,j}$ on $\cC_{n,k}$.  We assume that fixed constants
+\[
+    0<a\le 1\le b<\infty
+\]
+satisfy
+\begin{equation}
+    a\,U_{n,k}(C)
+    \le \mu_{n,j}(C)
+    \le b\,U_{n,k}(C)
+    \label{eq:uniform-comparability}
+\end{equation}
+for every $n$, every time $j$, and every $C\in\cC_{n,k}$.  Put
+\[
+    F_m=\bigwedge_{j=1}^m C_j,
+    \qquad
+    H_n=\min\{m\ge1:F_m\text{ is unsatisfiable}\}.
+\]
+
+\begin{theorem}[Robust linear variance bound]
+\label{thm:main}
+Fix $k\ge3$ and constants $0<a\le1\le b<\infty$.  Under
+\eqref{eq:uniform-comparability}, there is a constant
+$K=K(a,b,k)<\infty$ such that
+\[
+    \Var(H_n)\le Kn
+    \qquad(n\ge k).
+\]
+More generally, for every fixed $\rho<\infty$, there is a constant
+$K_\rho=K_\rho(a,b,k)<\infty$ such that
+\[
+    \Var(H_n\wedge L)\le K_\rho n
+\]
+for all $n\ge k$ and all integers $1\le L\le \rho n$.
+\end{theorem}
+
+The constants are uniform over the entire triangular array
+$(\mu_{n,j})_{n,j}$.  In particular, deterministic time dependence is
+allowed without any regularity assumption in $j$.
+
+The variance estimate immediately controls every fixed central quantile
+window.  Define
+\[
+    s_n(m)=\Prb(H_n>m),
+    \qquad
+    r_n(p)=\min\{m\ge0:s_n(m)\le p\},
+    \quad 0<p<1.
+\]
+
+\begin{corollary}[Central windows]
+\label{cor:central-window}
+Under the hypotheses of Theorem~\ref{thm:main}, for every fixed
+$0<\varepsilon<1/2$,
+\[
+    r_n(\varepsilon)-r_n(1-\varepsilon)
+    =O_{a,b,k,\varepsilon}(\sqrt n).
+\]
+\end{corollary}
+
+We prove only an upper variance bound.  The linear lower bound known for the
+uniform model uses additional information about separation of
+satisfiability levels and does not automatically persist for every
+nonidentical stream satisfying \eqref{eq:uniform-comparability}.
+
+\subsection{Proof mechanism}
+
+Fix one deleted clause and call its $k$ variables \emph{roots}.  If that
+clause is pivotal, then every surviving solution has the root assignment
+that falsifies it.  Flipping an available root produces a necessary family
+of $(k-1)$-clause tests on the nonroot solution set.  If $p$ denotes the
+probability that $d$ independent uniform $(k-1)$-clauses kill that set, the
+$p$-dependence of the argument is
+\[
+    \underbrace{p^k}_{\text{necessary root tests}}
+    \times
+    \underbrace{p^{-k/(k-1)}}_{\text{remaining duration}}
+    \le
+    \underbrace{p^{k/(k-1)}}_{\text{controlled occupation}}.
+\]
+The inequality is exactly the exponent condition
+\[
+    k-\frac{k}{k-1}\ge \frac{k}{k-1},
+\]
+which holds for every $k\ge3$ and is an equality at $k=3$.
+
+The nonuniform clause law affects two parts of the proof.  First, after the
+root pattern of a clause is exposed, each hidden ordinary clause or root
+test has conditional density between $a/b$ and $b/a$ relative to the
+corresponding uniform nonroot-clause law.  Second, a family of $r$ hidden
+root tests therefore costs at most a factor $(b/a)^r$.  Since the total
+number $d$ of root incidences in a linear time horizon has a uniformly
+bounded exponential moment, this factor is harmless after averaging.
+
+Section~\ref{sec:potential} proves the general-$k$ killing-potential
+inequality.  Sections~\ref{sec:omission} and \ref{sec:exposure} set up the
+clause deletion and conditional exposure.  Sections~\ref{sec:tests} and
+\ref{sec:occupation} prove the root-test and occupation estimates.
+Section~\ref{sec:delay} obtains a uniform second-moment bound for each
+deletion delay, and Section~\ref{sec:uncapping} removes the linear cap.
+
+\section{A general-\texorpdfstring{$k$}{k} killing potential}
+\label{sec:potential}
+
+We work first on $u\ge k$ Boolean variables, independently of the clause
+stream.  For an assignment set $S\subseteq\{0,1\}^u$ and a clause $C$, let
+\[
+    S[C]=\{z\in S:z\models C\}.
+\]
+For $1\le r\le k$, let $h_r(S)$ be the probability that one uniform proper
+$r$-clause kills $S$, meaning that no member of $S$ satisfies the clause.
+Set
+\[
+    \eta=\frac{k}{k-1},
+    \qquad
+    c_k=\left(\frac{k-1}{2}\right)^k.
+\]
+
+\begin{lemma}[One-clause comparison]
+\label{lem:one-clause}
+For every nonempty $S\subseteq\{0,1\}^u$,
+\begin{equation}
+    h_{k-1}(S)^\eta
+    \le k h_k(S)+c_k u^{-k}.
+    \label{eq:one-clause-comparison}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Call a coordinate \emph{frozen} if it has the same value in every assignment
+of $S$, and let $f$ be the number of frozen coordinates.  A proper
+$r$-clause kills all of $S$ exactly when all of its variables are frozen and
+each literal has the falsifying sign.  Therefore
+\begin{equation}
+    h_r(S)=\frac{(f)_r}{2^r(u)_r},
+    \label{eq:frozen-formula}
+\end{equation}
+where $(t)_r=t(t-1)\cdots(t-r+1)$, with value zero when the nonnegative
+integer $t$ is smaller than $r$.
+
+Since $f\le u$, each factor $(f-j)/(u-j)$ is at most $f/u$.  Hence
+\begin{equation}
+    h_{k-1}(S)^{1/(k-1)}\le \frac{f}{2u}.
+    \label{eq:h-root-bound}
+\end{equation}
+If $f\ge k$, then
+\[
+    \frac{h_k(S)}{h_{k-1}(S)}
+    =\frac{f-k+1}{2(u-k+1)}
+    \ge \frac{f}{2ku},
+\]
+because $f-k+1\ge f/k$.  Combining this with
+\eqref{eq:h-root-bound} gives
+\[
+    h_{k-1}(S)^\eta
+    \le h_{k-1}(S)\frac{f}{2u}
+    \le k h_k(S).
+\]
+If $f\le k-2$, the left side of \eqref{eq:one-clause-comparison} vanishes.
+For the remaining case $f=k-1$, equation \eqref{eq:h-root-bound} gives
+\[
+    h_{k-1}(S)^\eta
+    \le \left(\frac{k-1}{2u}\right)^k
+    =c_k u^{-k}.
+\]
+\end{proof}
+
+For $j\ge0$, define $q_j(S)$ to be the probability that $j$ independent
+uniform proper $(k-1)$-clauses kill $S$.  Thus
+\[
+    q_j(\varnothing)=1\quad(j\ge0),
+    \qquad
+    q_0(S)=0\quad(S\ne\varnothing).
+\]
+The quantity $q_j(S)$ is nondecreasing in $j$ and when $S$ shrinks.  For
+$d\ge1$, define
+\begin{equation}
+    P_d(S)=\sum_{j=0}^{d-1}q_j(S).
+    \label{eq:potential-definition}
+\end{equation}
+Then $0\le P_d(S)\le d$, and $P_d$ is nondecreasing when $S$ shrinks.
+
+\begin{lemma}[Uniform potential drift]
+\label{lem:uniform-potential}
+Let $C$ be a uniform proper $k$-clause on the $u$ variables.  Then, for every
+$d\ge1$,
+\begin{equation}
+    \ind_{\{S\ne\varnothing\}}q_d(S)^\eta
+    \le
+    k d^{\eta-1}
+       \E_C\bigl[P_d(S[C])-P_d(S)\bigr]
+    +c_k d^\eta u^{-k}.
+    \label{eq:uniform-potential-drift}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $j\ge0$, and let $Y$ be the subset of $S$ surviving $j$ independent
+uniform proper $(k-1)$-clauses.  Adding one further such clause gives
+\begin{equation}
+    q_{j+1}(S)-q_j(S)
+    =\E\bigl[\ind_{\{Y\ne\varnothing\}}h_{k-1}(Y)\bigr].
+    \label{eq:short-increment}
+\end{equation}
+Adding instead the independent proper $k$-clause $C$ gives
+\begin{equation}
+    \E_C\bigl[q_j(S[C])-q_j(S)\bigr]
+    =\E\bigl[\ind_{\{Y\ne\varnothing\}}h_k(Y)\bigr].
+    \label{eq:long-increment}
+\end{equation}
+Indeed, in either order the increase in killing probability is the
+probability that the old surviving set is nonempty and the final clause
+kills it.
+
+By Jensen's inequality and Lemma~\ref{lem:one-clause},
+\[
+    \bigl(q_{j+1}(S)-q_j(S)\bigr)^\eta
+    \le
+    k\E_C\bigl[q_j(S[C])-q_j(S)\bigr]+c_k u^{-k}.
+\]
+For nonempty $S$, the nonnegative successive differences telescope to
+$q_d(S)$ because $q_0(S)=0$.  The power-sum inequality gives
+\[
+    q_d(S)^\eta
+    \le
+    d^{\eta-1}
+    \sum_{j=0}^{d-1}
+      \bigl(q_{j+1}(S)-q_j(S)\bigr)^\eta.
+\]
+Summing the preceding estimate over $j$ proves
+\eqref{eq:uniform-potential-drift}.  For empty $S$, the left side of
+\eqref{eq:uniform-potential-drift} is zero and the right side is
+nonnegative.
+\end{proof}
+
+The next form is the one used after conditioning the original nonuniform
+clause stream.
+
+\begin{lemma}[Robust potential drift]
+\label{lem:robust-potential}
+Let $\nu$ be a probability law on proper $k$-clauses on the $u$ variables
+such that
+\[
+    \nu(C)\ge B^{-1}U_{u,k}(C)
+\]
+for every proper $k$-clause $C$, where $B\ge1$.  If $C\sim\nu$, then
+\begin{equation}
+    \ind_{\{S\ne\varnothing\}}q_d(S)^\eta
+    \le
+    kB d^{\eta-1}
+      \E_\nu\bigl[P_d(S[C])-P_d(S)\bigr]
+    +c_k d^\eta u^{-k}.
+    \label{eq:robust-potential-drift}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The potential increment $P_d(S[C])-P_d(S)$ is nonnegative for every clause
+$C$.  Hence its expectation under $\nu$ is at least $B^{-1}$ times its
+expectation under $U_{u,k}$.  Apply
+Lemma~\ref{lem:uniform-potential}.
+\end{proof}
+
+\section{Clause omission}
+\label{sec:omission}
+
+Fix $\rho<\infty$, let $1\le L\le\rho n$, and put
+\[
+    T=H_n\wedge L.
+\]
+For each $1\le i\le L$, omit the clause at index $i$ while retaining the
+original indices:
+\[
+    F_m^{(-i)}
+    =\bigwedge_{\substack{1\le j\le m\\j\ne i}} C_j.
+\]
+Let $T^{(-i)}$ be the first index at which this omitted-clause process is
+unsatisfiable, capped at $L$, and set
+\[
+    D_i=T^{(-i)}-T\ge0.
+\]
+The use of the original indices is important because the clause laws may
+depend on time.
+
+\begin{lemma}[Coordinate omission]
+\label{lem:coordinate-omission}
+The capped hitting time satisfies
+\begin{equation}
+    \Var(T)\le\sum_{i=1}^L\E D_i^2.
+    \label{eq:coordinate-omission}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the coordinate-omission form of the Efron--Stein inequality; see
+\citet{EfronStein1981} and \citet[Section~3.2]{BBLM2005}.  For completeness,
+let
+\[
+    \cF_i=\sigma(C_1,\dots,C_i),
+    \qquad
+    \Delta_iX=\E[X\mid\cF_i]-\E[X\mid\cF_{i-1}].
+\]
+Because the clause coordinates are independent and $T^{(-i)}$ does not
+depend on $C_i$, one has $\Delta_iT^{(-i)}=0$.  Therefore
+$\Delta_iT=-\Delta_iD_i$.  Conditional expectation is an orthogonal
+projection in $L^2$, so
+\[
+    \E(\Delta_iD_i)^2\le\E D_i^2.
+\]
+Summing the orthogonal martingale differences of $T$ proves
+\eqref{eq:coordinate-omission}.
+\end{proof}
+
+It remains to prove a uniform bound on $\E D_i^2$.  We do this after
+conditioning on the value of the omitted clause.
+
+\section{Root exposure and conditional comparability}
+\label{sec:exposure}
+
+Assume for now that $n\ge2k$, so that $u=n-k\ge k$.  Fix $i\le L$ and
+condition on an arbitrary value of $C_i$.  Write $R$ for its set of $k$
+variables, called the \emph{roots}, and let $w\in\{0,1\}^R$ be the unique
+root assignment falsifying $C_i$.
+
+For every $j\le L$, $j\ne i$, first reveal the exact subset of roots used
+by $C_j$ and all literal signs on that subset.  Classify the index as
+follows.
+\begin{itemize}
+\item If $C_j$ meets no root, call it \emph{ordinary} and leave all of its
+      variables and signs hidden.
+\item If $C_j$ meets exactly one root and its root literal is true under
+      $w$, call it a \emph{test clause} for that root and leave its $k-1$
+      nonroot literals hidden.
+\item In every other case, reveal the entire clause.
+\end{itemize}
+Let $\cE$ be the sigma-field generated by this exposure, including the
+clause-type schedule at future indices.  Define
+\begin{align}
+    Z&=\#\{j\le L:j\ne i,\ C_j\text{ meets }R\},\label{eq:Z-definition}\\
+    V&=\#\{j\le L:j\ne i,\ C_j\text{ meets at least two roots}\},
+      \label{eq:V-definition}\\
+    d&=\max\{1,Z\}.\label{eq:d-definition}
+\end{align}
+Clauses counted by $V$ are called \emph{collisions}.
+
+Set
+\[
+    B=\frac ba.
+\]
+The following elementary conditional-density lemma is the source of every
+robustness factor in the proof.
+
+\begin{lemma}[Conditional comparability]
+\label{lem:conditional-comparability}
+Conditional on $\cE$, all hidden coordinates remain independent across
+clause indices.  The conditional law of each hidden ordinary clause has
+density between $B^{-1}$ and $B$ relative to $U_{u,k}$.  The conditional
+law of each hidden test part has density between $B^{-1}$ and $B$ relative
+to $U_{u,k-1}$.
+\end{lemma}
+
+\begin{proof}
+For a fixed index $j$, write
+\[
+    f_j=\frac{\dd\mu_{n,j}}{\dd U_{n,k}}.
+\]
+The pointwise assumption \eqref{eq:uniform-comparability} gives
+$a\le f_j\le b$.  Let $E_j$ denote the root subset and root signs revealed
+at index $j$.  Relative to the uniform conditional law of the hidden
+nonroot part, the conditional density under $\mu_{n,j}$ is
+\[
+    \frac{f_j(C_j)}{
+      \E_{U_{n,k}}[f_j(C_j)\mid E_j]}.
+\]
+Both numerator and denominator lie in $[a,b]$, so this ratio lies in
+$[a/b,b/a]=[B^{-1},B]$.  Under the uniform law, conditioning on no roots
+leaves a uniform proper $k$-clause on the $u$ nonroots, while conditioning
+on a specified single root and sign leaves a uniform proper $(k-1)$-clause
+on the nonroots.
+
+Finally, the original clause coordinates are independent, and the exposure
+conditions separately on each coordinate.  Therefore the remaining hidden
+coordinates retain a product law.
+\end{proof}
+
+For $i\le m\le L$, let $S_m\subseteq\{0,1\}^u$ be the set of nonroot
+assignments $z$ such that $(w,z)$ satisfies $F_m^{(-i)}$.  The sets $S_m$
+decrease with $m$.  Define the filtrations
+\begin{align*}
+    \cG_m
+    &=\cE\vee
+      \sigma(\text{hidden ordinary-clause contents through index }m),\\
+    \cH_m
+    &=\cG_m\vee
+      \sigma(\text{hidden test parts through index }m).
+\end{align*}
+The set $S_m$ is $\cG_m$-measurable because every test clause is already
+satisfied by its root literal under $w$, regardless of the hidden nonroot
+part.
+
+For $i\le m<L$, put
+\begin{equation}
+    A_m=
+    \{F_m^{(-i)}\text{ is satisfiable and }
+      F_m^{(-i)}\wedge C_i\text{ is unsatisfiable}\}.
+    \label{eq:A-definition}
+\end{equation}
+Then
+\begin{equation}
+    A_m=\{T\le m<T^{(-i)}\},
+    \qquad
+    D_i=\sum_{m=i}^{L-1}\ind_{A_m}.
+    \label{eq:delay-count}
+\end{equation}
+The event $A_m$ is $\cH_m$-measurable.  On $A_m$, the set $S_m$ is
+nonempty, and every solution of $F_m^{(-i)}$ has root assignment $w$.
+
+Finally, put
+\begin{equation}
+    p_m=q_d(S_m).
+    \label{eq:p-definition}
+\end{equation}
+Then $p_m$ is $\cG_m$-measurable and nondecreasing in $m$.
+
+\section{Necessary root tests}
+\label{sec:tests}
+
+A root $x\in R$ is called \emph{available at time $m$} if no collision
+through time $m$, excluding index $i$, has its literal on $x$ as its unique
+root literal true under $w$.  A single collision excludes at most one root.
+Thus all $k$ roots are available on $\{V=0\}$ and at least $k-1$ roots are
+available on $\{V=1\}$.
+
+\begin{lemma}[Robust root-test bounds]
+\label{lem:root-tests}
+For $i\le m<L$, conditional on $\cG_m$,
+\begin{align}
+    \Prb(A_m\mid\cG_m)
+    &\le
+      B^d\ind_{\{S_m\ne\varnothing\}}p_m^k
+      &&\text{on }\{V=0\},
+      \label{eq:root-test-zero}\\
+    \Prb(A_m\mid\cG_m)
+    &\le
+      B^d\ind_{\{S_m\ne\varnothing\}}p_m^{k-1}
+      &&\text{on }\{V=1\}.
+      \label{eq:root-test-one}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Fix an available root $x$.  On $A_m$, the hidden nonroot parts of all test
+clauses for $x$ through time $m$ must kill $S_m$.  Otherwise there is some
+$z\in S_m$ satisfying every one of those test parts.  Flip only $x$ in the
+assignment $(w,z)$.  Every clause of $F_m^{(-i)}$ remains satisfied:
+\begin{itemize}
+\item a clause with no root literal true under $w$ already has a satisfied
+      nonroot literal, which is unchanged;
+\item a clause with another root literal true under $w$ retains that true
+      literal;
+\item a clause whose unique true root literal is on $x$ cannot be a
+      collision, by availability, and is therefore a test clause whose
+      nonroot part is satisfied by $z$.
+\end{itemize}
+The flipped assignment also satisfies $C_i$, contradicting $A_m$.
+
+Suppose root $x$ has $r_x$ test clauses through time $m$.  By
+Lemma~\ref{lem:conditional-comparability}, their joint density relative to
+$r_x$ independent uniform proper $(k-1)$-clauses is at most $B^{r_x}$.
+Hence their probability of killing $S_m$ is at most
+\[
+    B^{r_x}q_{r_x}(S_m)
+    \le B^{r_x}q_d(S_m)
+    =B^{r_x}p_m,
+\]
+because $r_x\le Z\le d$.  Test families belonging to distinct roots are
+conditionally independent.  The total number of test clauses across any
+selected available roots is at most $Z\le d$.  Multiplying the necessary
+events for all $k$ available roots when $V=0$, or for any $k-1$ available
+roots when $V=1$, proves \eqref{eq:root-test-zero} and
+\eqref{eq:root-test-one}.
+\end{proof}
+
+\section{Occupation and remaining duration}
+\label{sec:occupation}
+
+The next estimate is the robust analogue of the critical occupation bound
+in \citet{OpenAI2026ThreeSATVariance}.  It uses the lower conditional-density
+bound for each ordinary clause.
+
+\begin{lemma}[Conditional occupation estimate]
+\label{lem:occupation}
+There is a constant $K_0=K_0(a,b,k,\rho)<\infty$ such that, for every
+$i\le m<L$,
+\begin{equation}
+    \E\left[
+      \sum_{s=m}^{L-1}
+        \ind_{\{S_s\ne\varnothing\}}p_s^\eta
+      \,\middle|\,\cH_m
+    \right]
+    \le K_0d^\eta.
+    \label{eq:occupation-bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose $s+1$ is ordinary, a fact known under $\cE$.  Then
+$S_{s+1}=S_s[C_{s+1}]$, and the hidden contents of $C_{s+1}$ remain fresh
+given $\cH_s$.  By Lemma~\ref{lem:conditional-comparability}, their
+conditional law is bounded below by $B^{-1}U_{u,k}$.  Apply
+Lemma~\ref{lem:robust-potential} conditionally to obtain
+\begin{align}
+    \ind_{\{S_s\ne\varnothing\}}p_s^\eta
+    \le{}&
+    kB d^{\eta-1}
+      \E\bigl[P_d(S_{s+1})-P_d(S_s)\mid\cH_s\bigr]
+      \notag\\
+    &+c_kd^\eta u^{-k}.
+    \label{eq:conditional-drift}
+\end{align}
+Condition on $\cH_m$ and sum over ordinary steps.  Every potential
+increment is nonnegative, including increments at nonordinary steps.  Thus,
+pathwise,
+\[
+    \sum_{\substack{m\le s<L\\s+1\text{ ordinary}}}
+       \bigl(P_d(S_{s+1})-P_d(S_s)\bigr)
+    \le P_d(S_L)-P_d(S_m)
+    \le d.
+\]
+The ordinary-step contribution to \eqref{eq:occupation-bound} is therefore
+at most
+\[
+    kB d^\eta+c_kLd^\eta u^{-k}.
+\]
+There are at most $Z$ remaining steps, because every nonordinary index
+strictly after $i$ meets at least one root.  Each remaining summand is at
+most one.  Since $Z\le d\le d^\eta$, $L\le\rho n$, and $u=n-k\ge n/2$,
+we obtain
+\[
+    \E\left[
+      \sum_{s=m}^{L-1}
+        \ind_{\{S_s\ne\varnothing\}}p_s^\eta
+      \,\middle|\,\cH_m
+    \right]
+    \le
+    \left(kB+1+c_k\rho 2^k\right)d^\eta.
+\]
+This proves the assertion with, for example,
+$K_0=kB+1+c_k\rho2^k$.
+\end{proof}
+
+\begin{corollary}[Remaining duration]
+\label{cor:remaining-duration}
+For $i\le m<L$,
+\begin{equation}
+    \E\left[
+      \sum_{s=m}^{L-1}\ind_{A_s}
+      \,\middle|\,\cH_m
+    \right]
+    \le W_m,
+    \label{eq:remaining-duration}
+\end{equation}
+where
+\begin{equation}
+    W_m=
+    \begin{cases}
+      \min\{L,K_0d^\eta p_m^{-\eta}\},&p_m>0,\\
+      L,&p_m=0.
+    \end{cases}
+    \label{eq:W-definition}
+\end{equation}
+In particular, $W_m$ is $\cG_m$-measurable.
+\end{corollary}
+
+\begin{proof}
+For $s\ge m$, one has $p_s\ge p_m$, and $A_s$ implies
+$S_s\ne\varnothing$.  If $p_m>0$, then pathwise
+\[
+    \sum_{s=m}^{L-1}\ind_{A_s}
+    \le
+    p_m^{-\eta}
+    \sum_{s=m}^{L-1}
+      \ind_{\{S_s\ne\varnothing\}}p_s^\eta.
+\]
+Apply Lemma~\ref{lem:occupation}.  The count is always at most $L$, which
+also gives the case $p_m=0$.  Measurability follows from that of $d$ and
+$p_m$.
+\end{proof}
+
+\section{Squared deletion delays}
+\label{sec:delay}
+
+We now combine the root-test probability with the remaining-duration bound.
+The two estimates use compatible filtrations: $A_m$ is known under
+$\cH_m$, while the upper bound $W_m$ is already measurable under
+$\cG_m$ and therefore does not reveal the hidden root tests.
+
+\begin{proposition}[Conditional squared-delay bound]
+\label{prop:conditional-delay}
+For every $1\le i\le L$,
+\begin{align}
+    \E[D_i^2\mid\cE]
+    \le{}&
+    2K_0^2B^dd^{2\eta}\ind_{\{V=0\}}
+    \notag\\
+    &+2K_0LB^dd^\eta\ind_{\{V=1\}}
+    +L^2\ind_{\{V\ge2\}}.
+    \label{eq:conditional-delay-bound}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For $i=L$, the delay is zero.  Otherwise,
+\eqref{eq:delay-count} implies
+\[
+    D_i^2
+    \le
+    2\sum_{m=i}^{L-1}\ind_{A_m}
+       \sum_{s=m}^{L-1}\ind_{A_s}.
+\]
+Condition first on $\cH_m$, where $A_m$ is known, and apply
+Corollary~\ref{cor:remaining-duration}.  Then condition on $\cG_m$, where
+$W_m$ is known.  Conditioning the resulting estimates down to $\cE$ gives
+\begin{equation}
+    \E[D_i^2\mid\cE]
+    \le
+    2\sum_{m=i}^{L-1}
+      \E\bigl[
+        W_m\Prb(A_m\mid\cG_m)
+        \mid\cE
+      \bigr].
+    \label{eq:tower-delay}
+\end{equation}
+
+On $\{V=0\}$, Lemma~\ref{lem:root-tests} and
+\eqref{eq:W-definition} bound the product inside the expectation by
+\[
+    K_0B^dd^\eta
+    \ind_{\{S_m\ne\varnothing\}}p_m^{k-\eta}.
+\]
+For every $k\ge3$,
+\begin{equation}
+    k-\eta\ge\eta,
+    \label{eq:critical-exponent}
+\end{equation}
+because $k\ge2k/(k-1)$.  Since $0\le p_m\le1$, the preceding display is at
+most
+\[
+    K_0B^dd^\eta
+    \ind_{\{S_m\ne\varnothing\}}p_m^\eta.
+\]
+Lemma~\ref{lem:occupation}, applied from time $i$ and then conditioned down
+to $\cE$, bounds the sum in \eqref{eq:tower-delay} by
+$2K_0^2B^dd^{2\eta}$.
+
+On $\{V=1\}$, the corresponding product is at most
+\[
+    K_0B^dd^\eta p_m^{k-1-\eta}
+    \le K_0B^dd^\eta,
+\]
+because $k-1-\eta\ge0$ for $k\ge3$.  There are at most $L$ terms.  If
+$p_m=0$, the conditional pivotality probability is zero by
+Lemma~\ref{lem:root-tests}, so no division by zero occurs.  Finally, on
+$\{V\ge2\}$ use $D_i\le L$.
+\end{proof}
+
+It remains to average the factors in
+\eqref{eq:conditional-delay-bound}.  The clause coordinates need not have
+the same law, but the pointwise upper density bound gives uniform incidence
+probabilities.
+
+\begin{lemma}[Incidence and collision moments]
+\label{lem:incidence-moments}
+Uniformly in $n\ge2k$, $i\le L$, and the conditioned value of $C_i$,
+\begin{align}
+    \E[B^dd^{2\eta}]&=O_{a,b,k,\rho}(1),
+    \label{eq:exp-moment}\\
+    \E[B^dd^\eta\ind_{\{V\ge1\}}]
+      &=O_{a,b,k,\rho}(n^{-1}),
+    \label{eq:one-collision-moment}\\
+    \Prb(V\ge2)&=O_{b,k,\rho}(n^{-2}).
+    \label{eq:two-collision-prob}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $j\ne i$, let $I_j$ be the indicator that $C_j$ meets at least one
+root, and let $J_j$ be the indicator that it meets at least two roots.
+Under the uniform proper-clause law, a specified root is included with
+probability $k/n$, while a specified root pair is included with probability
+$k(k-1)/(n(n-1))$.  The upper bound in
+\eqref{eq:uniform-comparability} and union bounds therefore give
+\begin{equation}
+    \Prb(I_j=1)\le \frac{bk^2}{n},
+    \qquad
+    \Prb(J_j=1)
+    \le
+    \frac{bk^2(k-1)^2}{2n(n-1)}.
+    \label{eq:incidence-probabilities}
+\end{equation}
+The indicators at distinct indices are independent, although their
+probabilities may differ.
+
+For every fixed $t\ge0$,
+\[
+    \E e^{tZ}
+    =\prod_{\substack{j\le L\\j\ne i}}
+       \left(1+(e^t-1)\Prb(I_j=1)\right)
+    \le
+    \exp\bigl((e^t-1)bk^2\rho\bigr).
+\]
+Choosing $t>\log B$ and absorbing the polynomial factor $d^{2\eta}$ into a
+slightly larger exponential proves \eqref{eq:exp-moment}.
+
+Conditional on $J_j=1$, the other clause coordinates retain their original
+independent laws, and $Z$ is one plus the incidence count from those other
+coordinates.  The same exponential-moment estimate therefore gives
+\[
+    \E[B^dd^\eta\mid J_j=1]=O_{a,b,k,\rho}(1)
+\]
+uniformly in $j$.  Since
+$\ind_{\{V\ge1\}}\le\sum_{j\ne i}J_j$,
+\[
+    \E[B^dd^\eta\ind_{\{V\ge1\}}]
+    \le
+    O(1)\sum_{j\ne i}\Prb(J_j=1)
+    =O(n^{-1}),
+\]
+which proves \eqref{eq:one-collision-moment}.
+
+Finally, independence across indices gives
+\[
+    \Prb(V\ge2)
+    \le \E\binom V2
+    =\sum_{j<\ell}\Prb(J_j=1)\Prb(J_\ell=1)
+    =O(n^{-2}).
+\]
+\end{proof}
+
+\begin{proposition}[Uniform deletion-delay moment]
+\label{prop:uniform-delay}
+For every fixed $\rho<\infty$,
+\[
+    \sup_{\substack{n\ge2k,\,1\le L\le\rho n\\1\le i\le L}}
+    \E D_i^2
+    <\infty,
+\]
+where the supremum is also uniform over all clause-law arrays satisfying
+\eqref{eq:uniform-comparability}.
+\end{proposition}
+
+\begin{proof}
+Average \eqref{eq:conditional-delay-bound}.  The first term is $O(1)$ by
+\eqref{eq:exp-moment}.  The second is
+\[
+    O(L)\,
+    \E[B^dd^\eta\ind_{\{V\ge1\}}]
+    =O(Ln^{-1})=O(1),
+\]
+and the third is
+\[
+    L^2\Prb(V\ge2)=O(L^2n^{-2})=O(1).
+\]
+The bounds were uniform in the conditioned value of $C_i$, so that
+conditioning may be removed.
+\end{proof}
+
+Combining Proposition~\ref{prop:uniform-delay} with
+Lemma~\ref{lem:coordinate-omission} proves
+\begin{equation}
+    \Var(H_n\wedge L)=O_{a,b,k,\rho}(n)
+    \qquad(n\ge2k,\ L\le\rho n).
+    \label{eq:capped-variance}
+\end{equation}
+For $k\le n<2k$, the same assertion follows after enlarging the constant,
+as shown together with the cap removal below.
+
+\section{Removing the cap and proving the consequences}
+\label{sec:uncapping}
+
+Set
+\[
+    \delta=a2^{-k},
+    \qquad
+    r=1-\delta<1.
+\]
+A fixed assignment falsifies a uniform proper $k$-clause with probability
+$2^{-k}$.  By the lower pointwise density bound in
+\eqref{eq:uniform-comparability}, every clause $C_j$ falsifies that
+assignment with probability at least $\delta$.  Independence across clause
+times therefore gives
+\[
+    \Prb(\text{a fixed assignment satisfies }F_m)\le r^m.
+\]
+A union bound over the $2^n$ assignments yields
+\begin{equation}
+    \Prb(H_n>m)\le 2^n r^m.
+    \label{eq:first-moment-tail}
+\end{equation}
+In particular, $H_n$ is almost surely finite and has a finite second moment.
+
+Choose
+\begin{equation}
+    L_n=
+    \left\lceil
+      \frac{\log2+1}{\delta}\,n
+    \right\rceil,
+    \qquad
+    T_n=H_n\wedge L_n.
+    \label{eq:uncapping-level}
+\end{equation}
+Since $r\le e^{-\delta}$,
+\[
+    2^n r^{L_n}\le e^{-n}.
+\]
+The integer-valued tail-sum identity gives
+\begin{align}
+    \E(H_n-T_n)^2
+    &=\sum_{j=0}^\infty(2j+1)\Prb(H_n>L_n+j)
+      \notag\\
+    &\le
+      2^n r^{L_n}
+      \sum_{j=0}^\infty(2j+1)r^j
+      \notag\\
+    &=2^n r^{L_n}\frac{1+r}{(1-r)^2}
+      =O_{a,k}(e^{-n}).
+    \label{eq:cap-error}
+\end{align}
+The cap in \eqref{eq:uncapping-level} is a fixed linear multiple of $n$.
+Thus \eqref{eq:capped-variance} gives $\Var(T_n)=O_{a,b,k}(n)$ for
+$n\ge2k$.  Consequently,
+\[
+    \Var(H_n)
+    \le
+    2\Var(T_n)+2\Var(H_n-T_n)
+    \le
+    2\Var(T_n)+2\E(H_n-T_n)^2
+    =O_{a,b,k}(n).
+\]
+
+For the finitely many sizes $k\le n<2k$, equation
+\eqref{eq:first-moment-tail} directly bounds $\E H_n^2$ by a constant
+depending only on $a$ and $k$.  It likewise bounds the second moment of
+every clipped hitting time.  Enlarging the constants proves all of
+Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:central-window}]
+Let $\mu_n=\E H_n$, and let $K$ be the constant in
+Theorem~\ref{thm:main}.  Put
+\[
+    t_n=\sqrt{\frac{2Kn}{\varepsilon}}.
+\]
+Chebyshev's inequality gives
+\[
+    \Prb(|H_n-\mu_n|\ge t_n)\le\frac{\varepsilon}{2}.
+\]
+At $m=\lceil\mu_n+t_n\rceil$, this implies $s_n(m)\le\varepsilon/2$, so
+$r_n(\varepsilon)\le\lceil\mu_n+t_n\rceil$.  For every nonnegative integer
+$m\le\mu_n-t_n$, one has
+$s_n(m)\ge1-\varepsilon/2>1-\varepsilon$, so
+$r_n(1-\varepsilon)>\mu_n-t_n$ unless the latter quantity is negative, in
+which case the trivial bound $r_n(1-\varepsilon)\ge0$ suffices.  Hence
+\[
+    r_n(\varepsilon)-r_n(1-\varepsilon)
+    \le 2t_n+2.
+\]
+\end{proof}
+
+\section{Scope and further directions}
+\label{sec:scope}
+
+Theorem~\ref{thm:main} permits broad nonuniformity.  For example, suppose
+that at time $j$ the unordered variable set has probability between fixed
+multiples of $\binom nk^{-1}$, and, conditional on the variable set, each
+of the $2^k$ sign patterns has probability between fixed multiples of
+$2^{-k}$.  Then the complete clause law satisfies
+\eqref{eq:uniform-comparability}.  No convergence, periodicity, or
+stationarity of these laws is needed.
+
+The proof uses independence between clause times in three places: the
+coordinate-omission inequality, the product structure of hidden root tests,
+and the incidence-moment estimates.  Adaptive clause laws or a random
+common environment are therefore not covered by the theorem as stated.
+Likewise, the pointwise lower density bound is used both in the ordinary
+potential drift and in the exponential tail that removes the cap.  Removing
+that lower bound would require a different survival estimate and a more
+local form of the occupation argument.
+
+\subsection{Which part of the density hypothesis is used where}
+
+The proof separates the roles of the two pointwise bounds.  The conditional
+ordinary-clause drift and the hidden root-test comparison use the ratio
+$B=b/a$: after the root pattern is exposed, the remaining conditional density
+lies in $[B^{-1},B]$.  The upper bound $b$ by itself controls the probabilities
+of one-root incidences and two-root collisions, hence the exponential moments
+in Lemma~\ref{lem:incidence-moments}.  The unconditioned lower bound $a$ gives
+the fixed-assignment survival estimate used to remove the cap.  Consequently,
+the same proof works under weaker, modular assumptions consisting of these
+conditional comparison, incidence-moment, and survival estimates; global
+pointwise comparability is a simple uniform sufficient condition for all of
+them.
+
+The argument proves second moments of deletion delays, not exponential moments.
+Thus the cited moment-inequality machinery does not by itself yield
+sub-Gaussian tails at scale $\sqrt n$.  Such a strengthening would require new
+uniform control of the conditional tails of the remaining duration and of the
+collision contribution.
+
+\subsection{The lower-variance question}
+
+A matching lower bound under the full two-sided hypothesis
+\eqref{eq:uniform-comparability} remains open here.  The uniform-model proof
+uses quantitative separation of satisfiability levels, and a Bernoulli-mixture
+representation of each clause law does not by itself transfer variance lower
+bounds: additional clauses can reduce, rather than preserve, hitting-time
+fluctuations.
+
+The upper density bound is genuinely relevant to this question.  If it is
+removed while the lower bound is retained, the hitting time can have bounded
+second moment.
+
+\begin{example}[A lower comparison alone permits bounded fluctuations]
+\label{ex:lower-only}
+Fix $k\ge3$ and $0<a<1$.  For every $n\ge k$, there is an independent,
+nonidentically distributed clause stream satisfying
+\begin{equation}\label{eq:lower-only}
+  \mu_{n,j}(C)\ge aU_{n,k}(C)
+  \qquad\text{for all }j,C,
+\end{equation}
+but with
+\begin{equation}\label{eq:bounded-hitting-second-moment}
+  \sup_{n\ge k}\E H_n^2<\infty.
+\end{equation}
+\end{example}
+
+\begin{proof}
+Fix the variables $x_1,\ldots,x_k$ and enumerate by
+$D_1,\ldots,D_{2^k}$ the $2^k$ signed clauses using exactly these variables.
+Their conjunction is unsatisfiable, since every assignment to the $k$
+variables falsifies one of them.  At times congruent to $r$ modulo $2^k$, let
+\[
+  \mu_{n,j}=aU_{n,k}+(1-a)\delta_{D_r},
+\]
+and sample independently across times.  This gives \eqref{eq:lower-only}.
+At the designated time for $D_r$ in each cycle, that clause appears with
+probability at least $1-a$, independently from cycle to cycle.  Let $G_r$ be
+the first cycle in which it appears.  The variables $G_r$ have geometric tails
+uniformly in $n$, and by the end of cycle $\max_r G_r$ all $2^k$ clauses have
+appeared.  Hence
+\[
+  H_n\le 2^k\max_{1\le r\le2^k}G_r,
+\]
+whose second moment depends only on $a$ and $k$.  The corresponding upper
+density ratio grows on the order of $\binom nk$, so this construction does not
+satisfy the two-sided hypothesis of Theorem~\ref{thm:main}.
+\end{proof}
+
+A natural next problem is therefore to determine whether the full two-sided
+hypothesis forces $\Var(H_n)=\Omega(n)$, or to identify an additional local
+nondegeneracy condition that does.  Another direction is to replace global
+pointwise comparability by the modular conditions isolated above, allowing
+variable-weight models whose root-incidence moments remain controlled.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem[Friedgut(1999)]{Friedgut1999}
+E. Friedgut,
+\emph{Sharp thresholds of graph properties, and the $k$-SAT problem},
+J. Amer. Math. Soc. \textbf{12} (1999), 1017--1054.
+\href{https://doi.org/10.1090/S0894-0347-99-00305-7}{doi:10.1090/S0894-0347-99-00305-7}.
+With an appendix by Jean Bourgain.
+
+\bibitem[Wilson(2002)]{Wilson2002}
+D. B. Wilson,
+\emph{On the critical exponents of random $k$-SAT},
+Random Structures Algorithms \textbf{21} (2002), 182--195.
+\href{https://doi.org/10.1002/rsa.10050}{doi:10.1002/rsa.10050}.
+
+\bibitem[Efron and Stein(1981)]{EfronStein1981}
+B. Efron and C. Stein,
+\emph{The jackknife estimate of variance},
+Ann. Statist. \textbf{9} (1981), 586--596.
+\href{https://doi.org/10.1214/aos/1176345462}{doi:10.1214/aos/1176345462}.
+
+\bibitem[Boucheron et al.(2005)]{BBLM2005}
+S. Boucheron, O. Bousquet, G. Lugosi, and P. Massart,
+\emph{Moment inequalities for functions of independent random variables},
+Ann. Probab. \textbf{33} (2005), 514--560.
+\href{https://doi.org/10.1214/009117904000000856}{doi:10.1214/009117904000000856}.
+
+\bibitem[Carenini(2026a)]{Carenini2026Scaling}
+G. Carenini,
+\emph{The Scaling Window of Random $k$-SAT},
+Electronic Colloquium on Computational Complexity, TR26-145, 2026.
+\url{https://eccc.weizmann.ac.il/report/2026/145/}.
+
+\bibitem[Carenini(2026b)]{Carenini2026Polynomial}
+G. Carenini,
+\emph{A polynomial scaling window for random $k$-SAT and a proof of the satisfiability conjecture},
+Electronic Colloquium on Computational Complexity, TR26-229, 2026.
+\url{https://eccc.weizmann.ac.il/report/2026/229/}.
+
+\bibitem[OpenAI(2026a)]{OpenAI2026KSATVariance}
+OpenAI,
+\emph{Variance of the Random $k$-SAT Hitting Time}, preprint, September 2026.
+Source pinned to commit \texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}:
+\url{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Variance-of-the-Random-k-SAT-Hitting-Time-September-27-2026}.
+
+\bibitem[OpenAI(2026b)]{OpenAI2026ThreeSATVariance}
+OpenAI,
+\emph{Linear Variance of the Random 3-SAT Hitting Time}, preprint, October 2026.
+Source pinned to commit \texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}:
+\url{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Linear-Variance-of-the-Random-3-SAT-Hitting-Time-October-5-2026}.
+\end{thebibliography}
+\endgroup
+
+\end{document}
