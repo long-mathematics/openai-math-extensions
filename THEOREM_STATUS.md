@@ -53,7 +53,7 @@ This register describes the current claims of the four canonical manuscripts. Co
 
 ## Paper IV — conjugate fibres, certificate rigidity, and irrationality exponents
 
-**December 12 revision**
+**12 December 2026** · [Manuscript](output/pdf/conjugate-fibres-rigidity.pdf) · [October conjectures and priority audit](audits/2026-12-12-paper-iv-curve-periods.md)
 
 - Theorem 1.1 identifies a least field among the invariant fields of all certificates of a fixed real number. Its degree is the minimum of $d/r$ and divides each such ratio. Section 7 computes the exact divisibility criterion for attaining the minimum.
 - Theorem 1.2 gives $\mu(\xi)=2$ whenever $\xi$ is real and nonzero and $e^{a\xi}=b$ with nonzero algebraic $a,b$. The former unitary-defect conjecture follows with no additional hypothesis.
@@ -69,7 +69,7 @@ This register describes the current claims of the four canonical manuscripts. Co
 - Optimization over all scalar certificates reduces to powers of any one certificate. The resulting intrinsic complexity $\kappa_{\exp}(\xi)$ is a positive integer, is attained, and equals the eventual constant value along sufficiently divisible powers; $\mu(\xi)\le2\kappa_{\exp}(\xi)$.
 - Scalar complexity one is classified by one-dimensional tori over $\mathbb Q$: split rational logarithms and quadratic norm-one tori, including the completed quadratic artanh/arctan family and its torsion boundary.
 - For positive algebraic $\alpha\ne1$, the exact scalar complexity of $\log\alpha$ is the power degree $d_{\mathrm{pow}}(\alpha)$, giving $\mu(\log\alpha)\le2d_{\mathrm{pow}}(\alpha)$.
-- Further applications include relative norm-one bounds, $\mu(\lambda\pi)\le[\mathbb Q(i/\lambda):\mathbb Q]$ for nonzero real algebraic $\lambda$, bounds for arguments of algebraic numbers, and $\operatorname{PGL}_2(\mathbb Q)$-invariance of irrationality exponent.
+- For nonzero real algebraic $\lambda$, Corollary 9.6 gives $\kappa_{\exp}(\lambda\pi)=[\mathbb Q(\lambda^2):\mathbb Q]$ and $\mu(\lambda\pi)=2$. Corollary 9.7 gives exponent two for every nonzero real argument of a nonzero algebraic number. Section 9 also treats relative norm-one fibres and rational projective invariance.
 - The compatible-place proof jointly optimizes the rational-approximation and Taylor-collision penalties. It also proves the row first-moment asymptotic $\bar\beta_H=\frac{m}{m+2}\theta+O(H^{-1})$ and a finite-dimensional barrier showing that the resulting aggregate scalar estimate cannot cross the threshold $2d/r$.
 - The compatible-place bound is uniform over all maximal minors, giving the corresponding analytic bound for every fixed norm of the full Plücker vector.
 
@@ -77,10 +77,10 @@ This register describes the current claims of the four canonical manuscripts. Co
 
 - The determinant proof uses the bounded-fibre moving-centre interpolation theorem and the analytic row-translation/collision estimates of Liu–Jiang–Zhang, with the complex-centre and repeated-fibre transfer checked explicitly in the manuscript.
 - Dan Brown independently proved the positive-rational logarithm theorem, formalized that theorem in Lean 4, and recorded the degree bound for logarithms of positive real algebraic numbers.
-- Eric Naslund identified the quadratic family in an October 9 post. Casper’s quadratic-period paper proves the real and imaginary quadratic cases. Chudnovsky’s [Theorems 10.1 and 10.4](https://arxiv.org/pdf/2610.28079#page=29) also give the fixed-certificate bound and rigidity.
+- Eric Naslund identified the quadratic family in an October 9 post. Casper’s quadratic-period paper proves the real and imaginary quadratic cases. Chudnovsky’s [Theorems 10.1 and 10.4](https://arxiv.org/pdf/2610.28079v1#page=29) also give the fixed-certificate bound and rigidity.
 - Sean Litsey’s Catalan irrationality-measure paper is cited as contemporary methodological context for mixed-determinant perturbation and continuous defect optimization; the collision-energy lemma in Paper IV is derived directly from the Liu–Jiang–Zhang row-translation and collision inputs.
 
 **Scope and open questions**
 
 - The $2d/r$ threshold concerns the aggregate scalar determinant estimate. The classification by tori characterizes complexity one.
-- Effective special-centre interpolation remains conjectural. The finite test for powers gives no effective rational-approximation threshold. Section 10 also discusses an alternative proof using maximal minors and the question of near-compatible powers.
+- Effective special-centre interpolation remains conjectural (October Conjecture 10.4, now Conjecture 10.1). The finite test for powers gives no effective rational-approximation threshold. Section 10 also discusses an alternative proof using maximal minors and the question of near-compatible powers.
