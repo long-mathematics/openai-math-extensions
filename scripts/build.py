@@ -18,7 +18,7 @@ DOCUMENTS = [
 ]
 
 README_ALLOWED_COMMANDS = {
-    "Omega", "chi", "ge", "lambda", "operatorname",
+    "Omega", "chi", "ge", "lambda", "log",
 }
 
 def digest(path: Path) -> str:

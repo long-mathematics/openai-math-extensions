@@ -28,6 +28,29 @@ class RepositoryTest(unittest.TestCase):
                 bad.append(str(p.relative_to(ROOT)))
         self.assertEqual(bad, [])
 
+    def test_github_markdown_math(self):
+        """Catch known GitHub math rendering failures in Markdown."""
+        documents = list(ROOT.glob("*.md"))
+        for folder in ("audits", "papers", "research"):
+            documents.extend((ROOT / folder).rglob("*.md"))
+
+        for path in documents:
+            with self.subTest(path=path.relative_to(ROOT)):
+                text = path.read_text(encoding="utf-8")
+                # Ignore fenced examples and inline code in the contributor guides.
+                prose = re.sub(r"```.*?```|`[^`\n]*`", "", text, flags=re.S)
+                prose = prose.replace(r"\$", "")
+                self.assertNotRegex(prose, r"\\operatorname\b")
+                self.assertEqual(prose.count("$$") % 2, 0)
+                for display in re.findall(r"\$\$(.*?)\$\$", prose, flags=re.S):
+                    # A line containing only '=' becomes a Markdown heading underline.
+                    self.assertNotRegex(display, r"(?m)^[ \t]*=+[ \t]*$")
+                inline = re.sub(r"\$\$.*?\$\$", "", prose, flags=re.S)
+                for line in inline.splitlines():
+                    self.assertEqual(line.count("$") % 2, 0, line)
+                    for expr in re.finditer(r"\$[^$]*\$", line):
+                        self.assertNotRegex(line[:expr.start()], r"\w-$", line)
+
     def test_pdf_names(self):
         expected = {filename.replace(".tex", ".pdf") for filename in EXPECTED.values()}
         actual = {p.name for p in (ROOT / "output" / "pdf").glob("*.pdf")}
