@@ -1,6 +1,6 @@
 # OpenAI Math Extensions
 
-Four independent research manuscripts by **Christopher D. Long** extending recent OpenAI mathematical preprints. The papers share provenance rather than a single mathematical subject. OpenAI source dependencies are pinned to commit `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb` of `openai/math`.
+Four independent research manuscripts by **Christopher D. Long** extending recent OpenAI mathematical preprints. The papers share provenance rather than a single mathematical subject. The original OpenAI sources are pinned to commit `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb` of `openai/math`. Paper IV also uses the [December 12 curve-period theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md).
 
 ## Read the papers
 
@@ -51,11 +51,9 @@ These are observation-time statements after the reconstructed path has been form
 
 Extends OpenAI: [The irrationality exponent of π is 2](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/README.md).
 
-For an algebraic exponential certificate $e^{ax}=b$ of degree $d$, the manuscript proves an irrationality-exponent bound of $2d$, improved to $d$ when the unique inversion involution exists. The equivalent compatible-fibre form is $2d/r$, and a rigidity theorem shows that the minimal-field compatible count $r$ is always 1 or 2.
+For a nonzero real $x$ with $e^{ax}=b$ and nonzero algebraic $a,b$, Paper IV identifies the least invariant field among all certificates. Its degree is the minimum of $d/r$, where $d$ is the certificate field degree and $r$ counts compatible embeddings. A finite test determines exactly which powers attain that minimum. Degree one corresponds to split and quadratic norm-one tori.
 
-All scalar certificates for a fixed real number lie on one rational line. Consequently, optimization reduces to power saturation of any one certificate and produces an attained positive-integer complexity. Complexity one is classified by split rational logarithms and quadratic norm-one tori.
-
-Further consequences include the power-degree bound for logarithms of positive algebraic numbers, relative norm-one estimates, and finite bounds for algebraic multiples of π and arguments of algebraic numbers. The paper does not claim exponent 2 for every algebraic exponential fibre.
+The December revision applies [OpenAI’s curve-period theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) to obtain irrationality exponent two for every such $x$ and every nonzero real value of an algebraic linear form in logarithms of algebraic numbers. The scalar determinant estimate still has threshold $2d/r$. For $x=\operatorname{log}(1+2^{1/n})$ its optimized bound is $2n$.
 
 ## Status and provenance
 

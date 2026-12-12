@@ -1,6 +1,6 @@
 # Dependency map
 
-All OpenAI sources below are pinned to repository commit `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb` of `openai/math` rather than to the moving `main` branch.
+The original sources retain the September and October pin at `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`. The additional Paper IV input uses the December 12 commit `0a7d702ba75db81ba09de7600adeefcd637588c1`.
 
 ## Paper I — heterogeneous four-state Potts broadcasting
 
@@ -42,13 +42,19 @@ Logical dependency:
 
 ## Paper IV — conjugate fibres, certificate rigidity, and irrationality exponents
 
-Primary OpenAI source:
+December 12 revision
+
+- OpenAI, [family 382](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md), [release history](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026). The two inputs are [irrationality exponent of irrational real curve periods](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L42-L64) and [membership for every logarithm of an algebraic number](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Curves/PeriodBasic.lean#L139-L195).
+- Theorem 1.2 uses these facts and Hermite–Lindemann. Corollary 1.4 uses Baker's theorem for linear forms. The least-field theorem and the determinant estimate are independent of the December release.
+- [G. V. Chudnovsky, Theorems 10.1 and 10.4](https://arxiv.org/pdf/2610.28079#page=29) give the fixed-certificate bound, invariant field and classification of compatible embeddings. Paper IV compares these fields over all certificates and determines which powers attain the minimum. [Conjugate ratios](https://arxiv.org/abs/2611.35134) and [conjugate tuples](https://arxiv.org/abs/2611.39117) are comparison results.
+
+Original OpenAI source
 
 - OpenAI, [*The irrationality exponent of π is 2*](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/README.md) (September 24, 2026).
 
 Geometric and analytic input:
 
-- Jingwen Liu, Kai Jiang, and Pingwen Zhang, [*Irrationality exponents of logarithms of positive rational numbers*](https://arxiv.org/abs/2610.10192), arXiv:2610.10192v2 (October 8, 2026).
+- Jingwen Liu, Kai Jiang, and Pingwen Zhang, [*Irrationality exponents of logarithms of positive rational numbers*](https://arxiv.org/abs/2610.10192v2), arXiv:2610.10192v2 (October 8, 2026).
 - The Long manuscript imports their bounded-fibre moving-centre interpolation theorem and their row-translation/Taylor-collision estimates. It writes out the conjugated row identity and checks explicitly that the collision estimate is holomorphic in complex centres and does not require distinct multiplicative fibres.
 
 Concurrent comparison source:
@@ -67,7 +73,7 @@ Public provenance for the quadratic exact-two family:
 - Eric Naslund, public posts on X dated 9 and 12 October 2026; the later post linked the [public Claude discussion](https://claude.ai/share/ee870f04-b05b-4bf9-86fa-9d5f8d5bbd89).
 - These posts are cited as prior public identification of the quadratic artanh family. They are not cited as sources for the converse rigidity, intrinsic saturation, higher-degree bounds, or determinant proof.
 
-New logical content in Paper IV:
+Scalar argument in Paper IV
 
 - Gelfond–Schneider is used to prove certificate-line rigidity and to show that every compatible embedding is the identity or a unique inversion involution. Thus the compatible count in a minimal certificate field is 1 or 2.
 - The OpenAI/Liu–Jiang–Zhang determinant architecture is globalized over a number field by simultaneous denominator clearing, a product-formula lower bound, compatible-place analytic estimates, and crude estimates at incompatible embeddings.
@@ -75,4 +81,4 @@ New logical content in Paper IV:
 - The same compatible-place estimate is uniform over all maximal minors, yielding an analytic full-Plücker norm bound; the missing step in the conjectural full-Plücker route is arithmetic rather than analytic.
 - The scalar theorem is reframed as $\mu(\xi)\le2d$, improved to $\mu(\xi)\le d$ under inversion; equivalently $\mu(\xi)\le2d/r$.
 - Rigidity proves that arbitrary scalar-certificate optimization reduces to power saturation. The resulting integer complexity is attained and the complexity-one locus is classified by split and quadratic norm-one tori.
-- The conjectural exponent-two theorem for every algebraic exponential fibre is not imported from any source and remains open in this repository.
+- The least field is attained by a power of every initial certificate. Its degree divides each certificate ratio. Section 7 gives a finite torsion test and a universal sufficient power in terms of the degree of the argument.

@@ -6,10 +6,8 @@
 
 **Moving-centre input:** [Liu–Jiang–Zhang, *Irrationality exponents of logarithms of positive rational numbers*](https://arxiv.org/abs/2610.10192). The manuscript also compares its logarithm bounds with [Dan Brown’s parallel paper and Lean development](https://github.com/jdb19937/log-irrationality-measure).
 
-This is the canonical Paper IV source directory. For an algebraic exponential certificate $e^{ax}=b$ of degree $d$, the manuscript proves the bound $2d$, improved to $d$ when the unique inversion involution exists. Equivalently, it proves $2d/r$ and then shows by Gelfond–Schneider rigidity that the compatible count $r$ is always 1 or 2 in the minimal certificate field.
+For a nonzero real $x$ with $e^{ax}=b$ and nonzero algebraic $a,b$, Paper IV identifies the least invariant field among all certificates. Its degree is the minimum of $d/r$, where $d$ is the certificate field degree and $r$ counts compatible embeddings. A finite test determines exactly which powers attain that minimum. Degree one corresponds to split and quadratic norm-one tori.
 
-The rigidity theorem reduces optimization over all scalar certificates to power saturation of any one certificate. The resulting intrinsic complexity is a positive integer attained by a sufficiently divisible power. Complexity one is classified by the split torus and quadratic norm-one tori.
-
-Applications include the power-degree bound for logarithms of positive algebraic numbers, relative norm-one bounds, and finite irrationality-exponent bounds for algebraic multiples of π and arguments of algebraic numbers. The paper does not prove exponent 2 for every algebraic exponential fibre.
+The December revision applies [OpenAI’s curve-period theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) to obtain irrationality exponent two for every such $x$ and every nonzero real value of an algebraic linear form in logarithms of algebraic numbers. The scalar determinant estimate still has threshold $2d/r$. For $x=\operatorname{log}(1+2^{1/n})$ its optimized bound is $2n$.
 
 See the repository-level [theorem status](../../THEOREM_STATUS.md) and [dependency map](../../DEPENDENCIES.md).

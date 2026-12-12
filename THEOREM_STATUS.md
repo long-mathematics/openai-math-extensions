@@ -53,7 +53,14 @@ This register describes the current claims of the four canonical manuscripts. Co
 
 ## Paper IV — conjugate fibres, certificate rigidity, and irrationality exponents
 
-**Established in the manuscript**
+**December 12 revision**
+
+- Theorem 1.1 identifies a least field among the invariant fields of all certificates of a fixed real number. Its degree is the minimum of $d/r$ and divides each such ratio. Section 7 computes the exact divisibility criterion for attaining the minimum.
+- Theorem 1.2 gives $\mu(\xi)=2$ whenever $\xi$ is real and nonzero and $e^{a\xi}=b$ with nonzero algebraic $a,b$. The former unitary-defect conjecture follows with no additional hypothesis.
+- Corollary 1.4 gives exponent two for every nonzero real value of an algebraic linear form in logarithms of algebraic numbers. Both exponent statements use [OpenAI's curve-period theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md). The manuscript supplies the reduction and uses classical transcendence theorems.
+- For $x_n=\log(1+2^{1/n})$ the optimized scalar bound is $2n$ while $\mu(x_n)=2$.
+
+**Scalar results**
 
 - If $e^{a\xi}=b$ is an algebraic exponential certificate with minimal certificate field $F=\mathbb Q(a,b)$ of degree $d$, then $\mu(\xi)\le2d$.
 - If $F$ has the inversion involution $a\mapsto-a$, $b\mapsto b^{-1}$, then $\mu(\xi)\le d$. Equivalently, $\mu(\xi)\le2d/r$, where the compatible count $r$ is proved to lie in $\{1,2\}$.
@@ -70,13 +77,10 @@ This register describes the current claims of the four canonical manuscripts. Co
 
 - The determinant proof uses the bounded-fibre moving-centre interpolation theorem and the analytic row-translation/collision estimates of Liu–Jiang–Zhang, with the complex-centre and repeated-fibre transfer checked explicitly in the manuscript.
 - Dan Brown independently proved the positive-rational logarithm theorem, formalized that theorem in Lean 4, and recorded the degree bound for logarithms of positive real algebraic numbers.
-- Eric Naslund’s public posts of 9 and 12 October 2026 are credited as prior public identification of the quadratic exact-two family. The converse rigidity/classification and higher-degree bounds are claims of the present manuscript.
+- Eric Naslund’s public posts of 9 and 12 October 2026 are credited as prior public identification of the quadratic exact-two family. Chudnovsky’s [Theorems 10.1 and 10.4](https://arxiv.org/pdf/2610.28079#page=29) also give the fixed-certificate bound and rigidity.
 - Sean Litsey’s Catalan irrationality-measure paper is cited as contemporary methodological context for mixed-determinant perturbation and continuous defect optimization; the collision-energy lemma in Paper IV is derived directly from the Liu–Jiang–Zhang row-translation and collision inputs.
 
-**Scope boundary and open strengthenings**
+**Scope and open questions**
 
-- The manuscript classifies the exact-two locus of the scalar certificate method; it does not classify all real numbers of irrationality exponent 2.
-- It does not prove exponent 2 for every algebraic exponential fibre. The proposed algebraic exponential-fibre and algebraic linear-forms-in-logarithms statements remain conjectural.
-- The threshold $2d/r$ is sharp for the optimized aggregate scalar estimate combining approximation and collision energy, not necessarily for the underlying constants. Improving it requires information not captured by that aggregate occupancy bound, such as detailed incidence, cancellation, finite-place structure, or non-scalar/full-Plücker arithmetic.
-- The unitary-defect exact-two principle and effective special-centre interpolation statement are conjectural.
-- The denominator threshold is qualitative because the imported moving-centre interpolation theorem has a centre-dependent Serre-vanishing threshold that is not made effective.
+- The $2d/r$ threshold concerns the aggregate scalar determinant estimate. The classification by tori characterizes complexity one.
+- Effective special-centre interpolation remains conjectural. The finite test for powers gives no effective rational-approximation threshold. Section 10 also discusses an alternative proof using maximal minors and the question of near-compatible powers.
