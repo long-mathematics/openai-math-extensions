@@ -8,7 +8,8 @@
 \usepackage[backend=biber,style=numeric-comp,sorting=nyt,maxbibnames=99]{biblatex}
 \addbibresource{references.bib}
 \usepackage{xcolor}
-\definecolor{paperblue}{HTML}{164F78}
+\definecolor{paperblue}{HTML}{006F6B}
+\definecolor{titleink}{HTML}{18394C}
 \usepackage[colorlinks=true,linkcolor=paperblue,citecolor=paperblue,urlcolor=paperblue]{hyperref}
 \usepackage[nameinlink,capitalise,noabbrev]{cleveref}
 \usepackage{enumitem}
@@ -17,7 +18,8 @@
 \hypersetup{
   pdftitle={Conjugate fibres, certificate rigidity, and irrationality exponents},
   pdfauthor={Christopher D. Long},
-  pdfsubject={Irrationality exponents of algebraic exponential fibres}
+  pdfsubject={Irrationality exponents of algebraic exponential fibres},
+  pdfkeywords={irrationality exponent, logarithms of algebraic numbers, interpolation determinants, curve periods, algebraic tori}
 }
 \setlist{topsep=4pt,itemsep=3pt}
 \setlength{\emergencystretch}{2em}
@@ -56,29 +58,50 @@
 \Crefname{conjecture}{Conjecture}{Conjectures}
 
 \title{Conjugate fibres, certificate rigidity, and irrationality exponents}
-\author{Christopher D. Long\\[2pt]\small \texttt{galizur@gmail.com}}
-\date{October 13, 2026. Revised December 12, 2026}
+\author{Christopher D. Long}
+\date{12 December 2026}
 
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begingroup
+  \centering
+  {\LARGE\bfseries\color{titleink}Conjugate fibres, certificate rigidity,\\[2pt]
+   and irrationality exponents\par}
+  \vspace{7pt}
+  {\large\@author\par}
+  \vspace{2pt}
+  {\small\href{https://orcid.org/0009-0002-7614-381X}{ORCID 0009-0002-7614-381X}%
+    \quad\textperiodcentered\quad\@date\par}
+  \endgroup
+}
+\makeatother
+
+\AtBeginBibliography{\raggedright}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For a nonzero real number $\xi$ with $e^{a\xi}=b$ and $a,b$ nonzero
-algebraic, the scalar determinant bound for its irrationality exponent
-is $2d/r$, where $d=[\QQ(a,b):\QQ]$ and $r$ counts the embeddings
-preserving the exponential identity.  We determine the minimum over
-all certificates for $\xi$.  The invariant fields of the certificates
-have a least member under inclusion.  Its degree is the minimum of
-$d/r$, and a finite calculation with conjugates of any one certificate
-gives exactly the powers attaining it.  We classify degree one by
-one-dimensional tori and show that every positive degree occurs.
+Let $\xi$ be real and nonzero, with $e^{a\xi}=b$ for nonzero algebraic
+$a,b$.  The scalar determinant bound for its irrationality exponent is
+$2d/r$, where $d=[\QQ(a,b):\QQ]$ and $r$ counts the embeddings preserving
+the identity.  As the certificate $(a,b)$ varies, we prove that its
+invariant fields have a least member under inclusion.  Its degree is
+the minimum of $d/r$.  A finite test on the conjugates of one certificate
+determines exactly which powers attain this minimum.  We classify degree
+one by one-dimensional tori and show that every positive degree occurs.
 
-We also give a determinant proof of the scalar bound and identify the
-threshold of its combined approximation and collision estimate.
-OpenAI's December 2026 curve-period theorem gives the actual exponent
-two in every case.  Thus for $\xi=\log(1+2^{1/n})$ the exponent is
-two while the best scalar bound is $2n$.
+We identify the threshold of the scalar estimate by optimizing the
+approximation and collision terms together.  OpenAI's curve-period
+theorem gives the actual exponent two in every case.  For example,
+$\log(1+2^{1/n})$ has exponent two and optimal scalar bound $2n$.
 \end{abstract}
+
+\noindent\begin{minipage}{\linewidth}
+\small
+\textit{2020 Mathematics Subject Classification.} Primary 11J82. Secondary 11J86.\\
+\textit{Keywords.} Irrationality exponent, logarithms of algebraic numbers,
+interpolation determinants, curve periods, algebraic tori.
+\end{minipage}
 
 \section{Introduction}\label{sec:introduction}
 
@@ -121,14 +144,14 @@ $(\sqrt2,1+\sqrt2)$ has $M=2$.  The nontrivial conjugate of
 $1+\sqrt2$ is its negative reciprocal, so even powers remove the sign.
 
 Write $\kappa_{\exp}(\xi)=[K_\xi:\QQ]$.  The scalar estimate has
-minimum $2\kappa_{\exp}(\xi)$.  This integer can be arbitrarily large
+minimum $2\kappa_{\exp}(\xi)$.  This bound can be arbitrarily large
 even though the following consequence of OpenAI's curve-period theorem
 gives the same irrationality exponent for every $\xi$ in question.
 
 \subsection{Exact approximation on exponential fibres}
 
-The next result resolves Conjecture~10.1 of the
-\href{https://github.com/long-mathematics/openai-math-extensions/blob/c245f3a7ce8e301fb1583fd53e96afa61af5e0d8/output/pdf/conjugate-fibres-rigidity.pdf}{October version} of this paper.
+The next result resolves Conjecture~10.1 of the October draft
+\cite[Section~10]{LongOctober}.
 
 \begin{theorem}[Algebraic exponential fibres]\label{thm:exact}
 If $\xi\in\RR^\times$ admits an algebraic exponential certificate, then
@@ -197,16 +220,14 @@ $\Lambda$ is transcendental and $\mu(\Lambda)=2$.
 
 \begin{proof}
 The field $\mathcal P$ contains all the $z_j$ by \cref{lem:log-period}
-and hence contains $\Lambda$.  Choose a basis of the rational span of
-the $z_j$ from among them.  In this basis $\Lambda$ has algebraic
-coefficients, at least one nonzero.  Baker's theorem gives linear
-independence of $1$ and the basis elements over $\Qbar$
-\cite[Chapter~2]{Baker1975}.  Thus $\Lambda$ is transcendental, and
+and hence contains $\Lambda$.  By Baker's theorem \cite{Baker1967}, a
+nonzero algebraic linear form in logarithms of algebraic numbers has
+transcendental value.  Thus $\Lambda$ is irrational and
 \eqref{eq:period-input} applies.
 \end{proof}
 
-This proves Conjecture~10.2 of the October version.  Its
-Conjecture~10.3 imposed $|e^{\tau(a)\xi}/\tau(b)|=1$ at every
+This proves Conjecture~10.2 of \cite{LongOctober}.
+Conjecture~10.3 there imposed $|e^{\tau(a)\xi}/\tau(b)|=1$ at every
 conjugate place.  \Cref{thm:exact} gives the same conclusion without
 any restriction on these quotients.  Both deductions use
 \eqref{eq:period-input} as an external theorem.
@@ -214,24 +235,27 @@ any restriction on these quotients.  Both deductions use
 \subsection{The scalar determinant and its threshold}
 
 The scalar proof below is independent of \eqref{eq:period-input}.
-For a fixed certificate the degree bound and the classification of
-compatible embeddings coincide with the conclusions of
-\cite[Theorems~10.1 and~10.4]{Chudnovsky2026}.  We retain the proof
+The October~12 draft \cite{LongFirst} gives the bound $2d/r$.
+The October~13 draft \cite{LongOctober} treats rigidity, power
+saturation and the collision estimate.  Chudnovsky
+\cite[Theorems~10.1 and~10.4]{Chudnovsky2026} also proves the bound
+and classifies the compatible embeddings.  We make no priority claim
+for these overlapping results.  We retain the proof
 to identify the loss in the aggregate estimate and to distinguish it
 from the optimization over certificates in \cref{thm:least}.
 For positive algebraic arguments, Chudnovsky's later construction
-\cite{ChudnovskyRank2026} uses the rank of the group generated by
+\cite[Theorem~1.1 and Corollary~1.2(2)]{ChudnovskyRank2026} uses the rank of the group generated by
 conjugate ratios.  It gives, for example, an upper bound of three for
 $\log(1+\sqrt2)$, where the optimized scalar estimate gives four.
 Related estimates for integer linear forms use the rank of conjugate
-tuples \cite{ChudnovskyTuples2026}.
+tuples \cite[Theorem~1.1]{ChudnovskyTuples2026}.
 
-OpenAI proved $\mu(\pi)=2$ using a separated-weight
-interpolation determinant \cite{OpenAI2026}.  Two independent subsequent
-works moved the interpolation centres between fibres of the exponential
-coordinate.  Brown proved the rational-logarithm theorem and supplied a
-Lean~4 formalization of that theorem; he also recorded in
-\cite[Proposition~5.1]{Brown2026} the bound
+OpenAI proved $\mu(\pi)=2$ using a separated-weight interpolation
+determinant \cite[Theorem~1.1]{OpenAI2026}.  Brown and Liu--Jiang--Zhang
+subsequently moved the interpolation centres between fibres of the
+exponential coordinate.  Brown proved the rational-logarithm theorem and
+provided a Lean~4 formalization \cite[Theorem~A and Section~6]{Brown2026}.
+His Proposition~5.1 gives the bound
 $\mu(\log\alpha)\le2[\QQ(\alpha):\QQ]$ for positive real algebraic
 $\alpha$.  Liu, Jiang, and Zhang proved
 \[
@@ -239,32 +263,34 @@ $\alpha$.  Liu, Jiang, and Zhang proved
   \qquad(q\in\QQ_{>0}\setminus\{1\})
 \]
 and established the bounded-fibre moving-centre interpolation theorem
-that we use below \cite{LiuJiangZhang2026}.  For algebraic
-arguments, clearing denominators yields an algebraic integer.
+that we use below \cite[Theorems~1 and~2]{LiuJiangZhang2026}.  Casper also proves the rational case
+\cite[Theorem~1.1]{CasperRational} and obtains the bound four for
+positive quadratic arguments \cite{CasperDegree}.  In the general
+case, clearing denominators yields an algebraic integer.
 To use its norm we estimate the determinant at each embedding of the
 certificate field, taking advantage of every conjugate that preserves
 the exponential relation.
 
-Litsey recently converted the determinant proof of the irrationality of
-Catalan's constant into a finite irrationality measure by controlling mixed
-determinants under column perturbations and by retaining the energy cost of
-configurations with missing points \cite[Theorem~5.1 and
-Proposition~5.10]{Litsey2026}.  Our estimate at a compatible place
+Litsey's work on Catalan's constant controls mixed determinants under
+column perturbations and tracks the energy cost of missing points
+\cite[Theorem~5.1 and Proposition~5.10]{Litsey2026}.  Our estimate at a compatible place
 optimizes the approximation and collision penalties simultaneously.
 We apply this optimization directly to the row-translation and
 collision bounds of Liu--Jiang--Zhang.
 
-Eric Naslund publicly pointed out, in posts on X on 9 and 12 October
-2026, the exact-two quadratic family
+Naslund drew attention to the quadratic family
 \[
- \frac{1}{\sqrt D}\arctanh(t\sqrt D),
- \qquad t\in\QQ,
+ \frac{1}{\sqrt D}\arctanh(t\sqrt D),\qquad t\in\QQ,
 \]
-with the appropriate real branches and torsion boundary; the later post
-linked a public Claude discussion \cite{Naslund2026}.  For non-torsion
-members of this family, the scalar proof uses moving-fibre
-interpolation in addition to the fixed-fibre argument for $\pi$.  We return to this
-family in \cref{sec:classification}.
+in an October~9 post \cite{Naslund2026}.  Casper
+\cite[Theorem~1]{CasperQuadratic} proves exponent two for
+$\pi/\sqrt r$ with $r$ positive rational, for normalized real
+quadratic norm-one logarithms, and for every real branch in the
+imaginary quadratic case.  For the exponent-two
+results on real quadratic units of norm $\pm1$ and on fixed-$D$
+logarithms, see \cite[Corollaries~10.2 and~10.3]{Chudnovsky2026}.
+\Cref{sec:classification} gives a converse for scalar complexity one
+and treats the branch choices and torsion boundary explicitly.
 
 Fix $\xi\in\RR^\times$ and $a,b\in\Qbar^\times$ with $e^{a\xi}=b$.
 Let
@@ -325,15 +351,14 @@ every compatible embedding of $F$ sends
  \quad\text{or}\quad
  (a,b)\longmapsto(-a,b^{-1}).
 \]
-Thus $r\le2$.  This turns the optimized scalar theory into an
-integer-valued one: after replacing $b$ by sufficiently divisible
-powers, the ratios $d/r$ decrease to a positive integer
+Thus $r\le2$.  Along powers ordered by divisibility,
+the ratios $d/r$ decrease to a positive integer
 $\kappa_{\exp}(\xi)$, and
 \[
  \mu(\xi)\le2\kappa_{\exp}(\xi).
 \]
-The case $\kappa_{\exp}(\xi)=1$ is classified by one-dimensional tori:
-the split torus gives rational logarithms, while a quadratic norm-one
+One-dimensional tori classify the case $\kappa_{\exp}(\xi)=1$.
+The split torus gives rational logarithms, while a quadratic norm-one
 torus gives the $\arctanh/\arctan$ family and its period boundary.
 
 The paper is organized as follows.  \Cref{sec:rigidity} proves the
@@ -420,7 +445,7 @@ $m,n$; then $q=m/n\in\QQ^\times$.
 
 Extend $\sigma$ to an automorphism $g$ of a normal closure of $F$.
 Such an extension exists by the standard extension theorem for field
-embeddings; see, for example, \cite[Chapter~I]{Neukirch1999}.  If $N$
+embeddings \cite[Proposition~7.4]{MilneFields}.  If $N$
 is the finite order of $g$, then
 \[
  a=g^N(a)=q^N a.
@@ -473,7 +498,9 @@ involution of $F$, so $[F:F^\tau]=2$.
 
 \section{The interpolation input}\label{sec:interpolation}
 
-We recall the precise form of the geometric input that is needed.  The following is \cite[Theorem~9]{LiuJiangZhang2026}.  Fix
+We use the bounded-fibre interpolation theorem of Liu--Jiang--Zhang
+\cite[Theorem~2]{LiuJiangZhang2026}.  It was Theorem~9 in version~2.
+All numbered references here to that paper use version~3.  Fix
 positive rational weights
 \[
  W=(w_0,w_1,\ldots,w_m),\qquad
@@ -526,17 +553,15 @@ is onto.  The divisibility modulus for $H$ depends only on the weights;
 the eventual threshold may depend on the centres.
 \end{theorem}
 
-The proof in \cite{LiuJiangZhang2026} uses a local intersection-length
+The proof in \cite[Section~2]{LiuJiangZhang2026} uses a local intersection-length
 estimate, separated weights, a curve inequality, an ordinary blow-up,
-and Serre vanishing.  Brown independently proved a general-fibre version
-under the global condition $K\theta^m<1$
-\cite[Theorem~2.1]{Brown2026}.  We quote the bounded-fibre formulation
-of Liu--Jiang--Zhang because its second volume constraint depends only on
-the maximal fibre multiplicity $\varkappa$, which is sharper when many
-multiplicative fibres are distinct and still covers torsion.  We shall
-use the determinant translation and collision estimates from
-Sections~4--6 of Liu--Jiang--Zhang.  Those estimates are uniform over the
-selected full-row minor and its columns.
+and Serre vanishing.  Brown's general-fibre
+theorem \cite[Theorem~2.1]{Brown2026} assumes $K\theta^m<1$ in addition
+to the first inequality in \eqref{eq:MI-volume}.  This suffices for our
+choice $\varkappa=K$.  The formulation above also records the improvement
+available when the largest fibre is smaller than $K$.  See also
+\cite[Theorem~5.1]{Chudnovsky2026}.  We use the uniform row translation
+and Taylor coefficient bounds from \cite[Lemmas~8 and~9]{LiuJiangZhang2026}.
 
 \subsection{Parameters}
 
@@ -817,11 +842,12 @@ is therefore a nonzero algebraic integer.  Consequently
  1\le|\Nm_{F/\QQ}(\widetilde\Delta_H)|
  =\prod_{\sigma\in\Sigma_F}|\sigma(\widetilde\Delta_H)|;
 \]
-we count complex embeddings separately, as in the usual product formula
-\cite[Chapter~I]{Neukirch1999}.
+the norm formula counts complex embeddings separately
+\cite[Chapter~I, Proposition~2.6]{Neukirch1999}.
 
-It remains to bound the positive rational scaling factor.  As in
-\cite[Section~4]{LiuJiangZhang2026},
+The least-common-multiple estimate of
+\cite[Lemma~3.1]{OpenAI2026}, applied as in
+\cite[Lemmas~6 and~7]{LiuJiangZhang2026}, gives
 \[
  \frac{\log\mathfrak D_H}{H}
  \le\frac{\Lambda\Phi m}{v_0}
@@ -885,7 +911,7 @@ For a selected column $P=Y^hX^\alpha$ and a multi-index $\lambda$, let
 \]
 with the convention that this is zero unless $\lambda\le\alpha$.
 Expanding \eqref{eq:compatible-identities} gives the same exact row
-translation as in \cite[Section~5.1]{LiuJiangZhang2026}:
+translation as in \cite[Lemma~8]{LiuJiangZhang2026}:
 \begin{align}\label{eq:row-translation}
  \operatorname{row}_{j,s,\beta}^{\sigma}
  ={}&\sum_{\substack{\lambda\ge\beta\\w\lambda\le H}}
@@ -924,7 +950,7 @@ Choose
  R=100K(1+C_a|\xi|).
 \]
 On $|t|\le1/2$, every $z_j(t)$ lies in $|z|<R/2$.  We use the
-Taylor-collision argument of \cite[Section~5.2]{LiuJiangZhang2026}; see
+Taylor-collision argument of \cite[Lemma~9]{LiuJiangZhang2026}; see
 also \cite{Laurent2000} for its interpolation-determinant form.  Put
 \begin{equation}\label{eq:Ehol}
  E_{\mathrm{hol}}
@@ -1045,8 +1071,14 @@ Indeed, if $\sigma(b)^j=\sigma(b)^\ell$ with $j\ne\ell$, then
 \]
 although this additive distinctness is not used in the determinant
 cancellation.  This is the collision estimate of
-\cite[Section~5.2]{LiuJiangZhang2026}; its proof is uniform in the
+\cite[Lemma~9]{LiuJiangZhang2026}; its proof is uniform in the
 columns and depends on the centres only through the radius $R$.
+Indeed $|c_{\lambda,d,P}|\le\exp(HR/w_0)(2R)^{H/w_*}$.
+Cauchy's estimate on $|t|=1/2$ contributes at most
+$2^{H/v_0}2^{-d}$ per row.  Retain $2^{-d/2}$ for summation over
+$d$ and use $\sum d\ge n_\lambda(n_\lambda-1)/2$ within each group
+on the other half.  This gives $c=\log 2/4$, with the linear term
+and the determinant expansion cost $O(M\log M)=o(MH)$.
 
 Multiplying the row scalars in \eqref{eq:translation-scalar} and using
 \[
@@ -1112,8 +1144,23 @@ close to the truncated affine profile
 \[
  n_\lambda\approx\frac{\nu}{2c}(UH-w\lambda)_+.
 \]
-This identifies precisely what additional incidence or cancellation
-information would be required to improve the aggregate estimate.
+For clarity, the relaxation that keeps only the total mass $M$
+has a matching upper bound on its minimum.  Take
+$p_\lambda=\nu(U_mH-w\lambda)_+/(2c)$.  Integrating over the same
+unit cubes as in \cref{lem:collision-energy} gives
+\[
+ \sum_\lambda p_\lambda
+ =\frac{\nu(U_m H)^{m+1}}{2c(m+1)!\prod_iw_i}+O(H^m)
+ =M+O(H^m).
+\]
+The last equality uses \eqref{eq:row-asymptotic} and the definition of
+$U_m$.  Rescaling to mass $M$ changes each positive entry by $O(1)$.
+The squared errors therefore sum to $O(H^m)$.  The unit-cube estimate
+for the second moment in \eqref{eq:lattice-second-moment} is sharp up
+to $O(H^{m+1})$, by the reverse bound with $UH$ in place of $UH+S$.
+The completed square at $U=U_m$ now gives minimum energy
+$\nu\alpha_m MH+o(MH)$.  This argument concerns unrestricted
+occupancies and asserts no realization by a determinant term.
 \end{remark}
 
 \begin{remark}[Robustness of the collision constant]
@@ -1295,9 +1342,11 @@ $\alpha_m>\beta_m$, then $r\nu\le2d$ and
 \end{proof}
 
 \begin{remark}[Why the scalar threshold is $2d/r$]
-By \cref{lem:row-moment}, $\bar\beta_H\to\beta_m$.  Thus
-\cref{prop:soft-barrier} shows that the fully optimized combination of
-the linear approximation cost and quadratic collision energy cannot,
+Chudnovsky \cite[Section~9]{Chudnovsky2026} derives a limiting
+obstruction at $2d$ for a single matching embedding in his parameter
+scheme.  Here \cref{lem:row-moment} gives $\bar\beta_H\to\beta_m$, so
+\cref{prop:soft-barrier} shows that the bound obtained by retaining only
+the total mass in the collision estimate cannot,
 for any fixed auxiliary dimension, force a contradiction at or below
 $2d/r$.  Conversely, \cref{lem:parameters} produces admissible
 parameters for every strict inequality $\nu>2d/r$.  In the limiting
@@ -1495,7 +1544,7 @@ $g(b)^N=b^{\varepsilon_g N}$.  Thus
  \Gal(L/K_N)=\{g\in S:m_g\mid N\}.
 \end{equation}
 In particular $S=\Gal(L/K_M)$ is a subgroup.  Galois correspondence
-gives
+\cite[Theorem~3.17]{MilneFields} gives
 \[
  K_M=L^S\subseteq K_N,\qquad K_N=K_{\gcd(N,M)},\qquad
  K_N=K_M\ \Longleftrightarrow\ M\mid N.
@@ -1525,7 +1574,8 @@ $\lcm(1,2,\ldots,2D^4)$.
 \begin{proof}
 For $g\in S$ the root of unity $\eta_g$ lies in $\QQ(b,g(b))$,
 of degree at most $D^2$.  Thus Euler's totient satisfies
-$\varphi(m_g)\le D^2$ by the degree of a cyclotomic field.
+$\varphi(m_g)\le D^2$ by cyclotomic irreducibility
+\cite[Theorem~5.10]{MilneFields}.
 For any positive integer $m$,
 \[
  \frac{\varphi(m)^2}{m}=
@@ -1537,8 +1587,24 @@ embeddings of $\QQ(a,b)$, as each extends to $L$ and the data depend
 only on the restriction.
 \end{proof}
 
-The order bound concerns the choice of certificate.  It gives no
-effective threshold for the denominators in rational approximation.
+\begin{remark}[Polynomial torsion order]\label[remark]{rem:dubickas}
+For a polynomial $f$ with nonzero roots, Dubickas
+\cite[pp.~137--138]{Dubickas2012} defines $T(f)$ as the least power
+after which no two distinct powered roots have a root-of-unity
+quotient.  Equivalently it is the lcm of the orders of all torsion
+quotients of roots.  Let $f$ be the minimal polynomial of $b$ and
+$f^*(X)=X^D f(1/X)$.  Each $\eta_g$ in the test is a quotient of
+roots of $ff^*$, so $M\mid T(ff^*)$.  In particular,
+$\log M=O(\sqrt{D\log(2D)})$ by \cite[Theorem~1]{Dubickas2012}.
+For rational $a$ we have $M=T(f)$, taking $T(f)=1$ in degree one.
+Indeed every conjugate of $b$ occurs, and any ratio of two conjugates
+can be sent by a Galois automorphism to a ratio with denominator $b$
+without changing its order.  For general $a$, the condition on $g(a)$
+selects the allowed ratios and their signs.  For example, when
+$(a,b)=(\sqrt2,1+\sqrt2)$ we have $T(f)=1$ but $M=2$.
+These bounds on powers give no effective threshold for the
+denominators in rational approximation.
+\end{remark}
 
 \begin{proposition}[Every least power occurs]\label[proposition]{prop:any-power}
 For each integer $m\ge1$ the certificate
@@ -1592,8 +1658,8 @@ $\kappa_N=1$ and \cref{thm:intrinsic-kappa} applies.
 \begin{remark}[Relation lattices]
 Suppose $e^{a_j\xi}=b_j$ for finitely many algebraic certificates.
 By \cref{thm:certificate-line}, all $a_j$ are rational multiples of
-one coefficient.  Any integer combination of the certificates is
-therefore another rational rescaling, and
+one coefficient.  Any integer combination with nonzero resulting coefficient
+is therefore another rational rescaling, and
 \cref{lem:rational-roots} shows that it cannot improve on power
 saturation.  Thus no separate relation-lattice optimization is needed.
 \end{remark}
@@ -1704,13 +1770,16 @@ $\operatorname{Res}^{1}_{E/\QQ}\Gm$; the parameter
 $B=(1+t\omega)/(1-t\omega)$ is its Cayley parametrization away from
 $B=-1$.  Thus scalar complexity one is exactly the locus of nonzero real
 logarithm coordinates of $\QQ$-rational points on one-dimensional
-$\QQ$-tori.  For general background on algebraic tori, see
-\cite[Chapter~12]{Milne2017}.
+$\QQ$-tori.  Indeed, the character lattice has rank one, so the
+Galois action takes values in $\{\pm1\}$.  The trivial action gives
+the split torus, and a nontrivial action gives the norm-one torus of
+the quadratic field cut out by the character
+\cite[Chapter~12, Sections~d--e]{Milne2017}.
 \end{remark}
 
 \begin{corollary}[Quadratic artanh family]
 \label[corollary]{cor:quadratic-artanh}
-Let $D\in\QQ^\times$, let $t\in\QQ$ with $1-t^2D\ne0$, and choose a branch for which
+Let $D\in\QQ^\times$, $k\in\ZZ$ and $t\in\QQ$ with $1-t^2D\ne0$.  Choose a branch for which
 \[
  \xi=\frac1{\sqrt D}\arctanh(t\sqrt D)
       +\frac{\pi i k}{\sqrt D}
@@ -1731,7 +1800,7 @@ If $\sqrt D\in\QQ$, the value is a rational multiple of a logarithm of
 a positive rational number.  Otherwise apply
 \cref{thm:kappa-one-classification} with
 $\omega=\sqrt D$ and
-$B=(1+t\sqrt D)/(1-t\sqrt D)$.
+$B=(1+t\sqrt D)/(1-t\sqrt D)$, or $B=-1$ at the boundary.
 \end{proof}
 
 For $D>0$, the principal real branch has $k=0$ and
@@ -1774,7 +1843,7 @@ nonzero rational scaling.
 
 \begin{corollary}[Quadratic norm-one elements]
 \label[corollary]{cor:quadratic-norm-one}
-Let $E=\QQ(\sqrt D)$ be real quadratic, and let
+Let $D>0$ be rational and nonsquare, $E=\QQ(\sqrt D)$, and let
 $u\in E^\times$ satisfy
 \[
  u>0,
@@ -1804,13 +1873,13 @@ Independently, \cref{thm:exact} determines the exponent itself.
 
 \subsection{Positive algebraic logarithms}
 
-Brown independently obtained the degree bound
-$\mu(\log\alpha)\le2[\QQ(\alpha):\QQ]$ for positive real algebraic
-$\alpha$ \cite[Proposition~5.1]{Brown2026}.  The theorem below replaces
-the degree by the generally smaller power degree and proves that this is
-the minimum of $2d/r$ over all certificates.  Liu--Jiang--Zhang already obtain exact exponent two when
-a positive power of $\alpha$ is rational
-\cite[Corollary~7]{LiuJiangZhang2026}.
+For positive algebraic $\alpha\ne1$, Brown
+\cite[Proposition~5.1]{Brown2026} gives the bound
+$2[\QQ(\alpha):\QQ]$.  Chudnovsky explicitly minimizes this bound over
+positive powers \cite[Theorem~4.1 and p.~27]{Chudnovsky2026}.
+The next theorem identifies the same minimum when all algebraic
+exponential certificates are allowed.  The rational-power case also
+follows from \cite[Corollary~13]{LiuJiangZhang2026}.
 
 For $\alpha\in\Qbar_{>0}\setminus\{1\}$, define
 \begin{equation}\label{eq:power-degree-new}
@@ -1856,7 +1925,10 @@ Thus the two optimized scalar bounds are $4$ and $2$, respectively,
 although $\mu(x)=\mu(\sqrt2\,x)=2$.
 \end{remark}
 
-The power degree has a useful Galois description.
+This minimum also occurs as the radical-reduced degree in
+\cite[Definition~3.1]{Eriksson2026}.  Its Galois description below
+uses the classical criterion for a drop in degree under powering
+\cite[Section~1]{Dubickas2017}.
 
 \begin{proposition}[Conjugates modulo torsion]\label[proposition]{prop:power-degree-galois}
 Let $L$ be a normal closure of $\QQ(\alpha)$, put
@@ -1893,7 +1965,7 @@ For each integer $n\ge1$, let $x_n=\log(1+2^{1/n})$.  Then
 
 \begin{proof}
 Put $u=2^{1/n}$ and $\alpha=1+u$.  Eisenstein's criterion at $2$
-gives $[\QQ(\alpha):\QQ]=n$.  Each conjugate other than $\alpha$
+applied to $X^n-2$ \cite[Proposition~1.16]{MilneFields} gives $[\QQ(\alpha):\QQ]=n$.  Each conjugate other than $\alpha$
 has the form $1+\zeta u$ with $\zeta^n=1$ and $\zeta\ne1$, and
 $|1+\zeta u|<1+u$ by strict triangle inequality.  Thus $H_\alpha$
 in \cref{prop:power-degree-galois} is exactly the stabilizer of
@@ -2063,7 +2135,7 @@ maximal minor at each compatible place and hence bounds any fixed norm
 of the full Pl\"ucker vector.  To exploit this simultaneous smallness,
 one would need an arithmetic argument that avoids paying for every
 incompatible conjugate separately.  A projective height estimate in
-the spirit of the Subspace Theorem \cite{Schmidt1980} would have to
+the spirit of the Subspace Theorem \cite{Schmidt1980,Schmidt1989} would have to
 produce a functional relation excluded by the moving-centre
 interpolation theorem.  The curve-period argument in
 \cref{thm:exact} bypasses this question.
@@ -2112,14 +2184,12 @@ approximants or only to the present use of Serre vanishing.
 
 \section*{Acknowledgments and provenance}
 
-We thank Eric Naslund for publicly drawing attention, in posts on X on
-9 and 12 October 2026, to the quadratic
-$\arctanh(t\sqrt D)/\sqrt D$ family; the later post linked a public
-Claude discussion \cite{Naslund2026}.  We cite those posts as prior
-public identification of the family.  The fixed-certificate results also appear in
-\cite[Section~10]{Chudnovsky2026}.  The least field and the criterion
-for minimizing powers in \cref{sec:complexity} concern the entire
-set of certificates of a given real number.
+We thank Eric Naslund for highlighting the quadratic family
+\cite{Naslund2026}.  The October draft \cite{LongOctober} contains
+the scalar determinant argument and classification.  Chudnovsky
+\cite[Section~10]{Chudnovsky2026} gives the fixed-certificate bound
+and invariant field.  The least field and the criterion for minimizing
+powers in \cref{sec:complexity} concern the full set of certificates.
 
 The geometric interpolation theorem and the analytic row-translation
 and Taylor-collision estimates used here are those of Liu--Jiang--Zhang
@@ -2137,14 +2207,20 @@ penalties by the convex optimization of
 \cref{lem:collision-energy}.  We use the product formula to compare
 compatible and incompatible conjugate fibres.
 
-The December revision uses OpenAI's theorem
+This revision uses OpenAI's theorem
 \eqref{eq:period-input} and its logarithm construction
 \cite{OpenAIPeriods} for the exact exponent.  The scalar proof in
 Sections~\ref{sec:rigidity}--\ref{sec:classification} is independent
 of that input.
 
+Christopher D. Long directed the revision.  OpenAI Codex developed
+the least-field argument and examples, drafted the revised text and
+assisted with the literature and proof checks.  This manuscript has
+not been formally verified.
+
 \clearpage
 \renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{3pt}
 \printbibliography
 
 \end{document}

@@ -4,7 +4,7 @@
 
 **Extends OpenAI:** [The irrationality exponent of π is 2](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/README.md).
 
-**Moving-centre input:** [Liu–Jiang–Zhang, *Irrationality exponents of logarithms of positive rational numbers*](https://arxiv.org/abs/2610.10192). The manuscript also compares its logarithm bounds with [Dan Brown’s parallel paper and Lean development](https://github.com/jdb19937/log-irrationality-measure).
+**Moving-centre input:** [Liu–Jiang–Zhang, *Irrationality exponents of logarithms of positive rational numbers*](https://arxiv.org/abs/2610.10192v3). The manuscript also compares its logarithm bounds with [Dan Brown’s parallel paper and Lean development](https://github.com/jdb19937/log-irrationality-measure).
 
 For a nonzero real $x$ with $e^{ax}=b$ and nonzero algebraic $a,b$, Paper IV identifies the least invariant field among all certificates. Its degree is the minimum of $d/r$, where $d$ is the certificate field degree and $r$ counts compatible embeddings. A finite test determines exactly which powers attain that minimum. Degree one corresponds to split and quadratic norm-one tori.
 

@@ -77,7 +77,7 @@ This register describes the current claims of the four canonical manuscripts. Co
 
 - The determinant proof uses the bounded-fibre moving-centre interpolation theorem and the analytic row-translation/collision estimates of Liu–Jiang–Zhang, with the complex-centre and repeated-fibre transfer checked explicitly in the manuscript.
 - Dan Brown independently proved the positive-rational logarithm theorem, formalized that theorem in Lean 4, and recorded the degree bound for logarithms of positive real algebraic numbers.
-- Eric Naslund’s public posts of 9 and 12 October 2026 are credited as prior public identification of the quadratic exact-two family. Chudnovsky’s [Theorems 10.1 and 10.4](https://arxiv.org/pdf/2610.28079#page=29) also give the fixed-certificate bound and rigidity.
+- Eric Naslund identified the quadratic family in an October 9 post. Casper’s quadratic-period paper proves the real and imaginary quadratic cases. Chudnovsky’s [Theorems 10.1 and 10.4](https://arxiv.org/pdf/2610.28079#page=29) also give the fixed-certificate bound and rigidity.
 - Sean Litsey’s Catalan irrationality-measure paper is cited as contemporary methodological context for mixed-determinant perturbation and continuous defect optimization; the collision-energy lemma in Paper IV is derived directly from the Liu–Jiang–Zhang row-translation and collision inputs.
 
 **Scope and open questions**

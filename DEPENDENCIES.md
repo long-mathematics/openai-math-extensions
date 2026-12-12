@@ -54,7 +54,7 @@ Original OpenAI source
 
 Geometric and analytic input:
 
-- Jingwen Liu, Kai Jiang, and Pingwen Zhang, [*Irrationality exponents of logarithms of positive rational numbers*](https://arxiv.org/abs/2610.10192v2), arXiv:2610.10192v2 (October 8, 2026).
+- Jingwen Liu, Kai Jiang, and Pingwen Zhang, [*Irrationality exponents of logarithms of positive rational numbers*](https://arxiv.org/abs/2610.10192v3), arXiv:2610.10192v3 (November 5, 2026). Theorem 2 is the interpolation result numbered Theorem 9 in v2.
 - The Long manuscript imports their bounded-fibre moving-centre interpolation theorem and their row-translation/Taylor-collision estimates. It writes out the conjugated row identity and checks explicitly that the collision estimate is holomorphic in complex centres and does not require distinct multiplicative fibres.
 
 Concurrent comparison source:
@@ -70,8 +70,8 @@ Contemporary methodological comparison:
 
 Public provenance for the quadratic exact-two family:
 
-- Eric Naslund, public posts on X dated 9 and 12 October 2026; the later post linked the [public Claude discussion](https://claude.ai/share/ee870f04-b05b-4bf9-86fa-9d5f8d5bbd89).
-- These posts are cited as prior public identification of the quadratic artanh family. They are not cited as sources for the converse rigidity, intrinsic saturation, higher-degree bounds, or determinant proof.
+- [Eric Naslund’s October 9 post](https://x.com/Eric_Naslund/status/2108413117407678885) identifies the quadratic family. [Casper, Theorem 1](https://github.com/Mattie/math/blob/cfa63e3a5e23a4d4eafb8e77793b6497d679f146/preprints/The-irrationality-exponent-of-real-and-imaginary-quadratic-periods-is-2-October-9-2026/paper.pdf) treats real and imaginary quadratic cases.
+- The signed order test specializes to [Dubickas’s polynomial torsion order](https://doi.org/10.1017/S1446788712000183) for rational coefficients in the exponential. See also [degree drops](https://doi.org/10.3336/gm.52.2.03) and [Eriksson, Definition 3.1](https://airr.science/papers/ARR-2026-0SV99Q90YJ8E0S7E/versions/v2/).
 
 Scalar argument in Paper IV
 
