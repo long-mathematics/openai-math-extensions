@@ -20,13 +20,13 @@ Logical dependency:
 
 Primary sources:
 
-- OpenAI, [*Variance of the Random $k$-SAT Hitting Time*](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Variance-of-the-Random-k-SAT-Hitting-Time-September-27-2026/README.md) (September 27, 2026).
+- OpenAI, [*Variance of the Random k-SAT Hitting Time*](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Variance-of-the-Random-k-SAT-Hitting-Time-September-27-2026/README.md) (September 27, 2026).
 - OpenAI, [*Linear Variance of the Random 3-SAT Hitting Time*](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Linear-Variance-of-the-Random-3-SAT-Hitting-Time-October-5-2026/README.md) (October 5, 2026).
 
 Logical/provenance role:
 
 - The clause-omission/root-test framework and the critical occupation-potential idea originate in the OpenAI papers.
-- The Long manuscript reproves the ingredients it uses in its nonuniform setting, including the general-$k$ one-clause comparison, robust potential drift, root-test bounds, occupation estimate, collision bounds, and cap removal. Thus the cited OpenAI results are provenance and comparison sources rather than black-box theorem assumptions in the final proof.
+- The Long manuscript reproves the ingredients it uses in its nonuniform setting, including the one-clause comparison for general $k$, robust potential drift, root-test bounds, occupation estimate, collision bounds, and cap removal. Thus the cited OpenAI results are provenance and comparison sources rather than black-box theorem assumptions in the final proof.
 
 ## Paper III — Brownian sampler observation-time stabilization
 

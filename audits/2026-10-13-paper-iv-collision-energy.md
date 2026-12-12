@@ -17,16 +17,12 @@ No temporary or revision-labelled manuscript filename is introduced.
 The revised proof:
 
 - replaces the hard cutoff parameters $A,\eta,L$ and the two-branch compatible-place argument by a single collision-energy inequality obtained by completing the square;
-- keeps the finite-$H$ lattice correction $S/H$ in the optimized estimate;
+- keeps the lattice correction $S/H$ for finite $H$ in the optimized estimate;
 - reduces the auxiliary parameter scheme to $\theta=\chi^2$, $C=\chi^{-1}$, and $\theta<B<\chi$, with the single gap condition $r\nu(B-\theta)>d(1-\theta)$;
-- proves the row first-moment asymptotic
-  $$
-  \bar\beta_H=\frac{m}{m+2}\theta+O(H^{-1}),
-  $$
-  and records the associated $\operatorname{Beta}(m,2)$ limiting distribution;
+- proves the row first-moment asymptotic $\bar\beta_H=\frac{m}{m+2}\theta+O(H^{-1})$ and records the associated $\mathrm{Beta}(m,2)$ limiting distribution;
 - identifies the near-extremal water-filling occupancy profile and records robustness under subexponential deterioration of the collision coefficient;
 - proves a finite-dimensional barrier showing that the optimized aggregate approximation-plus-collision estimate cannot cross $2d/r$;
-- extends the compatible-place analytic estimate uniformly to the full vector of maximal minors, giving a fixed-$\ell^p$ full-Plücker norm bound;
+- extends the compatible-place analytic estimate uniformly to the full vector of maximal minors, giving a bound on the $\ell^p$ norm of the full Plücker vector for each fixed $p$;
 - sharpens the discussion of what would be required to improve the scalar threshold: detailed incidence, determinant cancellation, finite-place information, or non-scalar/full-Plücker arithmetic.
 
 The headline theorem $\mu(\xi)\le 2d/r$, the rigidity theorem, power saturation, the complexity-one classification, and the downstream applications are unchanged.

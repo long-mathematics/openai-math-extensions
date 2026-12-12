@@ -19,7 +19,7 @@ Revisions and additions:
 
 ## Robust random $k$-SAT variance
 
-The frozen-coordinate calculation, general-$k$ potential drift, root-flip necessity, filtration split, tower argument, and collision-moment averaging were rechecked. No mathematical defect was found in those steps.
+The frozen-coordinate calculation, potential drift for general $k$, root-flip necessity, filtration split, tower argument, and collision-moment averaging were rechecked. No mathematical defect was found in those steps.
 
 Revisions and additions:
 
