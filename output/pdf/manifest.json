@@ -24,10 +24,10 @@
     },
     {
       "source": "papers/04-conjugate-fibres-rigidity/conjugate-fibres-rigidity.tex",
-      "source_sha256": "9516dab683426d9cb83fa6e5b2928d5153d69e7e78c56d0d13b911ba9cc82ceb",
+      "source_sha256": "b00fe325dd86bf10539f2081698c33afbf5080349a13cb0f343cde710289cee2",
       "pdf": "output/pdf/conjugate-fibres-rigidity.pdf",
-      "pdf_sha256": "f7cceee00d3d1e809f309edf0d4a88597edeaf92e219cf60e84182446811e0bc",
-      "pages": 26
+      "pdf_sha256": "28bb49ebcac6024d16c18ee7d3551c1792322c5a51dc853f23927991f998cacd",
+      "pages": 29
     }
   ]
 }

@@ -13,6 +13,7 @@ test:
 
 verify:
 	python3 scripts/potts_local_audit.py
+	python3 scripts/paper_iv_examples.py
 
 clean:
 	rm -rf .build
