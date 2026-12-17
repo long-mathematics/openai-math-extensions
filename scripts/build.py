@@ -15,6 +15,7 @@ DOCUMENTS = [
     ("papers/02-robust-random-k-sat-variance/robust-random-k-sat-variance.tex", "robust-random-k-sat-variance.pdf"),
     ("papers/03-brownian-sampler-stabilization/brownian-sampler-stabilization.tex", "brownian-sampler-stabilization.pdf"),
     ("papers/04-conjugate-fibres-rigidity/conjugate-fibres-rigidity.tex", "conjugate-fibres-rigidity.pdf"),
+    ("research/2026-12/period-approximation/period-approximation.tex", "period-approximation.pdf"),
 ]
 
 README_ALLOWED_COMMANDS = {

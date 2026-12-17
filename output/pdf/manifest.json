@@ -28,6 +28,13 @@
       "pdf": "output/pdf/conjugate-fibres-rigidity.pdf",
       "pdf_sha256": "28bb49ebcac6024d16c18ee7d3551c1792322c5a51dc853f23927991f998cacd",
       "pages": 29
+    },
+    {
+      "source": "research/2026-12/period-approximation/period-approximation.tex",
+      "source_sha256": "0705a1e60f0e4ca7dcfcbd104512e5f95080985d8850de8bc83bab1df50612a8",
+      "pdf": "output/pdf/period-approximation.pdf",
+      "pdf_sha256": "37feaa2010a35ca1a253b161613b30ae8086344fb11bfdd71d794c8174ce97f5",
+      "pages": 6
     }
   ]
 }

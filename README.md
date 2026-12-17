@@ -2,6 +2,8 @@
 
 Four research manuscripts by **Christopher D. Long** extending results from [OpenAI Math](https://github.com/openai/math). The [dependency map](DEPENDENCIES.md) links to the exact versions used in each paper.
 
+**16 December 2026** · [Paper IV companion draft](output/pdf/period-approximation.pdf) · [LaTeX](research/2026-12/period-approximation/period-approximation.tex) · [Results and open questions](THEOREM_STATUS.md#paper-iv-companion--period-approximation). Using the curve-period subspace theorem, the draft bounds the irrationality exponent of a real irrational of degree $d$ over the curve-period field by $2d$. It also gives a proposed proof of Conjecture 10.1 with a uniform interpolation threshold. Both arguments await independent review.
+
 **12 December 2026** · [Paper IV](papers/04-conjugate-fibres-rigidity/README.md) identifies the least invariant field across all exponential certificates for a fixed nonzero real number. Applying [OpenAI’s curve-period theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) settles [three conjectures from the October draft](audits/2026-12-12-paper-iv-curve-periods.md).
 
 ## Read the papers
@@ -81,7 +83,7 @@ make verify
 make check
 ```
 
-`make verify` runs the [symbolic checks for Paper I](scripts/potts_local_audit.py) and the [exact examples for Paper IV](scripts/paper_iv_examples.py). The [PDF manifest](output/pdf/manifest.json) records source hashes, PDF hashes and page counts. Intermediate files stay in `.build/`.
+`make verify` runs the [symbolic checks for Paper I](scripts/potts_local_audit.py) and the [exact examples for Paper IV](scripts/paper_iv_examples.py). The [companion tests](tests/test_period_approximation.py) check finite instances of the order sums, finite-prime factors and Gamma stabilizers. The [PDF manifest](output/pdf/manifest.json) records source hashes, PDF hashes and page counts. Intermediate files stay in `.build/`.
 
 Run `make pdf` after editing a manuscript to regenerate the PDFs and manifest. `make check` compares the rebuilt text with the committed snapshots, including page layout. The [GitHub workflow](.github/workflows/latex.yml) runs on Ubuntu 24.04. Other TeX releases can change spacing and line breaks.
 

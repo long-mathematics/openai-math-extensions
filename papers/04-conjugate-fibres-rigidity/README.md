@@ -6,6 +6,12 @@
 
 For a nonzero real $x$, a certificate is a pair of nonzero algebraic numbers $(a,b)$ satisfying $e^{ax}=b$. The paper asks two questions. How well can rationals approximate $x$? How much does the determinant estimate depend on the choice of certificate?
 
+## Companion draft · 16 December 2026
+
+[Rational approximation over the field of curve periods](../../output/pdf/period-approximation.pdf) · [Source](../../research/2026-12/period-approximation/period-approximation.tex) · [Dependencies](../../DEPENDENCIES.md#paper-iv-companion--period-approximation)
+
+The companion treats finite extensions of the curve-period field. Section 4 proposes a solution to Conjecture 10.1 using the curve inequality of Liu, Jiang and Zhang. The bound controls the polynomial degree needed to interpolate specified jets. An effective denominator cutoff remains open. The December 12 manuscript is unchanged.
+
 ## Exact exponent
 
 **Theorem 1.2** gives $\mu(x)=2$ for every such $x$. Here $\mu$ denotes the irrationality exponent. The path $t\mapsto e^{tax}$ runs from $1$ to $b$, so integrating $dT/T$ along it gives $ax$. This works even when $b=1$. Division by $a$ puts $x$ in the field of curve periods. Hermite–Lindemann gives transcendence, so [OpenAI’s curve-period theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) applies.
