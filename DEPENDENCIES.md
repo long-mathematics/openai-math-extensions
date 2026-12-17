@@ -82,3 +82,11 @@ Logical dependency:
 - The scalar theorem is reframed as $\mu(\xi)\le2d$, improved to $\mu(\xi)\le d$ under inversion; equivalently $\mu(\xi)\le2d/r$.
 - Rigidity proves that arbitrary scalar-certificate optimization reduces to power saturation. The resulting integer complexity is attained and the complexity-one locus is classified by split and quadratic norm-one tori.
 - The least field is attained by a power of every initial certificate. Its degree divides each certificate ratio. Section 7 gives a finite torsion test and a universal sufficient power in terms of the degree of the argument.
+
+## Paper IV companion — period approximation
+
+[Companion source](research/2026-12/period-approximation/period-approximation.tex) · [PDF](output/pdf/period-approximation.pdf)
+
+- Sections 1–3 use the integer subspace theorem with coefficients in the curve-period field at infinity and coordinate forms at the selected primes. See [OpenAI, integer_subspace](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean) and [formalization scope 382](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md). The new deductions have no Lean verification.
+- [Litsey, Sections 2–4 and 7](https://hexagonmath.org/2612.01831v1) supplies the beta and Gamma inputs and the earlier general bound $d(d+1)$. [Darling, Theorem 1](https://hexagonmath.org/2612.02173v1) treats the finite-prime inequality at degree one. [Xiang, Theorem 1.1](https://hexagonmath.org/2612.02052v1) supplies the independence input for the mixed family.
+- Section 4 uses [Liu, Jiang and Zhang, Section 2.2](https://arxiv.org/abs/2610.10192v3), especially the weight separation and curve inequality (6)–(7). It combines [Howald's monomial multiplier ideal formula](https://arxiv.org/abs/math/0003232) with [Kawamata–Viehweg vanishing, as stated by Lazarsfeld](https://www.math.stonybrook.edu/~roblaz/Reprints/Lazarsfeld.PCMI.Short.Course.MI.pdf). This part is independent of the period results.

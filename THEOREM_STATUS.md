@@ -83,4 +83,17 @@ This register describes the current claims of the four canonical manuscripts. Co
 **Scope and open questions**
 
 - The $2d/r$ threshold concerns the aggregate scalar determinant estimate. The classification by tori characterizes complexity one.
-- Effective special-centre interpolation remains conjectural (October Conjecture 10.4, now Conjecture 10.1). The finite test for powers gives no effective rational-approximation threshold. Section 10 also discusses an alternative proof using maximal minors and the question of near-compatible powers.
+- The December 12 manuscript leaves effective special-centre interpolation open (October Conjecture 10.4, now Conjecture 10.1). The finite test for powers gives no effective rational-approximation threshold. Section 10 also discusses an alternative proof using maximal minors and the question of near-compatible powers.
+
+## Paper IV companion — period approximation
+
+[December 16 research draft](output/pdf/period-approximation.pdf) · [Source](research/2026-12/period-approximation/period-approximation.tex) · [Inputs](DEPENDENCIES.md#paper-iv-companion--period-approximation)
+
+The following claims await independent review. Here $F$ is the curve-period field. The degree $d$ in this note measures an extension of $F$, unlike the certificate degree in Paper IV.
+
+- **Theorem 1.** For real irrational $x$ of degree $d$ over $F$, the draft obtains $\mu(x)\le 2d$ with a finite-prime refinement. It uses all powers of the minimal polynomial up to a chosen degree. The sum of orders is maximal for this polynomial space and coefficient field.
+- **Corollary 2 and Section 2.** The support in the power basis determines the degree of a Gamma sum. For $\Gamma(1/3)+\Gamma(1/4)$ the upper bound decreases from 156 to 24. Section 2 also identifies a family of mixed rational functions with exponent two.
+- **Theorems 3 and 4.** The linear-form estimate assumes rational linear independence. The simultaneous estimate assumes algebraic independence over the rationals.
+- **Theorem 5.** The proposed proof of Conjecture 10.1 uses the separated weights and strict curve inequality of Liu, Jiang and Zhang. It gives a uniform degree threshold for all centres satisfying the fibre hypotheses.
+
+The problem of exponent two for every real irrational algebraic over $F$ remains open here. The estimate for $\sqrt{\pi}$ is still 4. The interpolation bound does not give an effective denominator threshold.

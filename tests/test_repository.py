@@ -53,6 +53,7 @@ class RepositoryTest(unittest.TestCase):
 
     def test_pdf_names(self):
         expected = {filename.replace(".tex", ".pdf") for filename in EXPECTED.values()}
+        expected.add("period-approximation.pdf")
         actual = {p.name for p in (ROOT / "output" / "pdf").glob("*.pdf")}
         self.assertEqual(actual, expected)
 
