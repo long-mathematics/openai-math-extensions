@@ -97,3 +97,14 @@ The following claims await independent review. Here $F$ is the curve-period fiel
 - **Theorem 5.** The proposed proof of Conjecture 10.1 uses the separated weights and strict curve inequality of Liu, Jiang and Zhang. It gives a uniform degree threshold for all centres satisfying the fibre hypotheses.
 
 The problem of exponent two for every real irrational algebraic over $F$ remains open here. The estimate for $\sqrt{\pi}$ is still 4. The interpolation bound does not give an effective denominator threshold.
+
+## Paper IV companion addendum — effective curve-period approximation
+
+[December 22 research note](research/2026-12/period-approximation/effective-curve-period-rank-two.md) · [Exact checker](scripts/check_effective_curve_periods.py)
+
+- Rank-two effectivity reduces to an effective short-window lattice emptiness result or an effective full-rank approximation packet (equivalent up to exponent slack).
+- For a primitive degree-$N$ Veronese vector of a reduced fraction, the minimum integer hyperplane-normal height is exactly the vector height to the power $1/N$.
+- The explicit symmetric-power filtration makes the deduction of exponent $2d$ effective **conditional on** a single-solution small-hyperplane estimate below that height barrier for period coefficients. Rank two alone does not supply this higher-dimensional estimate.
+- An isolated-exception example identifies why a finite bound on separated counterexample chains does not imply an input-dependent height cutoff.
+- Rational interval checks certify finite lower bounds through denominator $10^{12}$ for pi, log 2, zeta(3), Catalan's constant and the complete elliptic integral with parameter 1/2. These are finite statements only.
+- **Open:** the finite-scale arithmetic-tensor separation estimate with effective input-dependent constants. Neither the general effective exponent-two theorem nor the effective finite-extension theorem is claimed. The new note has a separate internal audit and no independent external review.
