@@ -2,6 +2,8 @@
 
 Four research manuscripts by **Christopher D. Long** extending results from [OpenAI Math](https://github.com/openai/math). The [dependency map](DEPENDENCIES.md) links to the exact versions used in each paper.
 
+**22 December 2026** · [Effective curve-period approximation](research/2026-12/period-approximation/effective-curve-period-rank-two.md) — quantitative rank-two and single-solution Veronese reductions, an isolated-exception obstruction, and [exact finite benchmarks](scripts/check_effective_curve_periods.py). The arithmetic tensor separation estimate remains open.
+
 **16 December 2026** · [Paper IV companion draft](output/pdf/period-approximation.pdf) · [LaTeX](research/2026-12/period-approximation/period-approximation.tex) · [Results and open questions](THEOREM_STATUS.md#paper-iv-companion--period-approximation). Using the curve-period subspace theorem, the draft bounds the irrationality exponent of a real irrational of degree $d$ over the curve-period field by $2d$. It also gives a proposed proof of Conjecture 10.1 with a uniform interpolation threshold. Both arguments await independent review.
 
 **12 December 2026** · [Paper IV](papers/04-conjugate-fibres-rigidity/README.md) identifies the least invariant field across all exponential certificates for a fixed nonzero real number. Applying [OpenAI’s curve-period theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) settles [three conjectures from the October draft](audits/2026-12-12-paper-iv-curve-periods.md).
