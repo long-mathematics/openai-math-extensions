@@ -97,3 +97,36 @@ The following claims await independent review. Here $F$ is the curve-period fiel
 - **Theorem 5.** The proposed proof of Conjecture 10.1 uses the separated weights and strict curve inequality of Liu, Jiang and Zhang. It gives a uniform degree threshold for all centres satisfying the fibre hypotheses.
 
 The problem of exponent two for every real irrational algebraic over $F$ remains open here. The estimate for $\sqrt{\pi}$ is still 4. The interpolation bound does not give an effective denominator threshold.
+
+## Paper IV companion addendum — effective curve-period approximation
+
+[December 22 research note](research/2026-12/period-approximation/effective-curve-period-rank-two.md) · [Exact checker](scripts/check_effective_curve_periods.py)
+
+- Rank-two effectivity reduces to an effective short-window lattice emptiness result or an effective full-rank approximation packet (equivalent up to exponent slack).
+- For a primitive degree $N$ Veronese vector of a reduced fraction, the minimum integer hyperplane-normal height is exactly the vector height to the power $1/N$.
+- The explicit symmetric-power filtration makes the deduction of exponent $2d$ effective **conditional on** a single-solution small-hyperplane estimate below that height barrier for period coefficients. Rank two alone does not supply this higher-dimensional estimate.
+- An isolated-exception example identifies why a finite bound on separated counterexample chains does not imply an input-dependent height cutoff.
+- Rational interval checks certify finite lower bounds through denominator $10^{12}$ for pi, log 2, zeta(3), Catalan's constant and the complete elliptic integral with parameter 1/2. These are finite statements only.
+- **Open:** the finite-scale arithmetic-tensor separation estimate with effective input-dependent constants. Neither the general effective exponent-two theorem nor the effective finite-extension theorem is claimed. The new note has a separate internal audit and no independent external review.
+
+**Single-sample tensor flag addendum.** [Research note](research/2026-12/period-approximation/single-sample-flags.md) · [exact checker](scripts/check_single_sample_flags.py).
+
+- Exact divided-power/Plücker formulas give an explicit normalized flag of every middle exterior rank from a single primitive approximation, with quadratic log-tilt amplification in the tensor degree.
+- That family compresses integrally to a single Veronese highest-weight module of dimension $K+1$ with explicitly controlled saturation factors (each divides a binomial coefficient); mixed products from the same sample similarly compress to one module.
+- Nonuniversal hyperplane normals obey the sharp height exponent $1/K$ up to explicit fixed-degree factors. Amplification alone gives no exponent improvement; the effective finite-scale tensor estimate is still open.
+- Exact finite tests verify 1,440 flag-minor identities, 126 flag packets and 30 intertwiner equalities. The elementary results have internal adversarial checks, not external review.
+
+**Cross-chart continuation.** [Research note](research/2026-12/period-approximation/cross-chart-separation.md) · [exact checker](scripts/check_cross_chart_separation.py).
+
+- Fixed rational binary-form charts and their tensor products retain the compressed height barrier; resultant bounds control primitive normalization. Fixed algebraic coefficients admit a componentwise version.
+- A finite-scale auxiliary polynomial jet condition with strict coefficient-height margin suffices to exclude a single exceptional fraction. Constructing the small jets from independent period data remains open.
+- Classical adjacent logarithmic Padé forms give an effective all-height single-fraction bound with exponent tending to two as the integer argument parameter increases. Their exact exterior determinant is computed, including its finite-prime support. This does not give exponent two for a fixed transcendental logarithm.
+- Fast exact checker: 505 projective checks, 404 tensor packets, 117 log interval packets, 108 adjacent determinants and 80 jet identities. Internal audit only; no new priority or general effectiveness claim.
+
+**Independent-comparison low-jet continuation.** [Research note](research/2026-12/period-approximation/low-jet-comparison-audit.md) · [exact checker](scripts/check_low_jet_comparisons.py).
+
+- Explicit one-block rank-two lower-jet detection follows from a near-root count and reciprocal coefficient bound. For distinct comparison slopes, a confluent Vandermonde determinant gives quantitative independent jet nondegeneracy. These are lower bounds, not a construction of small integral upper jets.
+- The pinned qualitative curve-period polynomial-approximation theorem excludes a uniform fixed-degree strict-height upper-jet packet at all sufficiently large ordinary scales. The earlier criterion is a valid implication conditional on an exceptional sample, not an unconditional packet-existence claim.
+- The full-rank normalized jet lattice is the exact symmetric quotient lattice of the rank-two comparison. Every successive minimum is comparable, with explicit degree constants, to the corresponding product of the two base minima. A fixed-degree power-saving full-rank packet therefore requires effective rank-two second-minimum control.
+- Conditional on the pinned qualitative theorem for the curve-period field, a late-digit continued-fraction construction in the field generated by pi proves that numerical programs plus polynomial-relation/sign decidability and exponent two cannot yield uniform effective cutoffs. Exact geometric presentations are not covered by this obstruction.
+- Exact checks: 81 Hermite determinants, 162 inverse bounds, 60 reciprocal/jet checks, 360 jet-product identities, four exhaustive rank-two lattice minima, 1,424 Gram bounds and 12 continued-fraction identities. The general effective single-solution theorem remains open; internal audit only.
