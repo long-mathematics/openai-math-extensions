@@ -115,3 +115,10 @@ The problem of exponent two for every real irrational algebraic over $F$ remains
 - That family compresses integrally to a single Veronese highest-weight module of dimension $K+1$ with explicitly controlled saturation factors (each divides a binomial coefficient); mixed products from the same sample similarly compress to one module.
 - Nonuniversal hyperplane normals obey the sharp height exponent $1/K$ up to explicit fixed-degree factors. Amplification alone gives no exponent improvement; the effective finite-scale tensor estimate is still open.
 - Exact finite tests verify 1,440 flag-minor identities, 126 flag packets and 30 intertwiner equalities. The elementary results have internal adversarial checks, not external review.
+
+**Cross-chart continuation.** [Research note](research/2026-12/period-approximation/cross-chart-separation.md) · [exact checker](scripts/check_cross_chart_separation.py).
+
+- Fixed rational binary-form charts and their tensor products retain the compressed height barrier; resultant bounds control primitive normalization. Fixed algebraic coefficients admit a componentwise version.
+- A finite-scale auxiliary polynomial jet condition with strict coefficient-height margin suffices to exclude a single exceptional fraction. Constructing the small jets from independent period data remains open.
+- Classical adjacent logarithmic Padé forms give an effective all-height single-fraction bound with exponent tending to two as the integer argument parameter increases. Their exact exterior determinant is computed, including its finite-prime support. This does not give exponent two for a fixed transcendental logarithm.
+- Fast exact checker: 505 projective checks, 404 tensor packets, 117 log interval packets, 108 adjacent determinants and 80 jet identities. Internal audit only; no new priority or general effectiveness claim.
