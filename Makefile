@@ -15,6 +15,7 @@ verify:
 	python3 scripts/potts_local_audit.py
 	python3 scripts/paper_iv_examples.py
 	python3 scripts/check_effective_curve_periods.py
+	python3 scripts/check_single_sample_flags.py
 
 clean:
 	rm -rf .build
