@@ -87,6 +87,15 @@ $$
 
 For supplied genuinely distinct comparison directions, this gives a finite-scale nondegeneracy certificate without requiring every direction to be tilted. Bounds on inverse chart matrices transfer such estimates to homogeneous chart jets as in §2. With fixed distinct limits for the slopes, positive $\rho$ and bounds on the chart inverses can be computed by certified enclosures; exact equality tests can handle the preliminary distinctness question when available. Distinctness must be proved or supplied, not presumed merely because two bases have different names. More than one direction provides genuine independent *test functionals on the polynomial space* when this determinant is nonzero; the functions need not be independent motivic periods.
 
+**Low-order, one-scale corollary without a lower tilt cutoff.** Fix $0<\delta\le1$ and $s>1/\delta$ distinct chart directions with uniformly bounded slopes, uniformly positive pairwise separation $\rho$, and inverse-chart entries bounded by $C$. For $D+1\ge s$ and $(s\delta-1)D\ge1$, choose positive $r_i\le\lfloor\delta D\rfloor+1$ summing to $D+1$; this is possible since the total capacity is at least $D+1$. The determinant estimate detects a jet of order at most $\delta D$ in at least one chart, regardless of how small any particular tilted slope is. Transfer to that chart's homogeneous jet coefficients uses the same triangular substitution as in §2, now with multiplier bound $((2+B_0)C)^D$ instead of $(3C)^D$ (since $|a_0|\le (1+B_0)C$). The negative log of the resulting lower bound is at most
+
+$$
+\tfrac12(D+1)^2\log(1/\rho)+D^2\log(1+B_0)
++\log((D+1)!)+D\log((2+B_0)C)+\log(D+1).
+$$
+
+Thus for fixed comparison bounds and $D=O(\log q)$ it is $O(D\log q)$, and for $D=o(\log q)$ it is $o(D\log q)$; the constants are supplied by the displayed expression. This is a finite-scale independent-direction alternative to the lower-tilt input for lower jet detection. The chart in which the lower bound is found is not prescribed and may not have the favorable weights of the original booster. It is not a substitute for that weighted propagation or an upper-packet construction.
+
 Neither this determinant nor mere invertibility of de Rham and Betti comparisons produces small integral upper jets. In fact if the combined fixed chart jets are all specified below the displayed lower bound, the only integer polynomial is zero. With fewer than $D+1$ tests, real linear independence still gives no integer vector with the required height and errors.
 
 ## 4. Correction to the upper-jet construction and a stronger alternative
