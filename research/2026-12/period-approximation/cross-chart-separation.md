@@ -70,7 +70,7 @@ $$
 q\ge [2(D+1)^2 2^D B^D]^{1/(j(2+\varepsilon)-D-\kappa)}.
 $$
 
-Only indices $j\le (D+\kappa)/(2+\varepsilon)$ require nontrivial auxiliary period estimates. Equality at the boundary is not automatic. This gives an entirely finite single-scale target for an arithmetic tensor construction: keep a strict coefficient-height margin while constructing the low jets with the specified decays. Neither Proposition 2 nor the qualitative subspace theorem constructs those polynomials. The certificate is sufficient, not asserted necessary; it could also be applied only to scales admitting a hypothetical exceptional sample.
+Only indices $j\le (D+\kappa)/(2+\varepsilon)$ require nontrivial auxiliary period estimates. Equality at the boundary is not automatic. This gives an entirely finite single-scale target for an arithmetic tensor construction: keep a strict coefficient-height margin while constructing the low jets with the specified decays. Neither Proposition 2 nor the qualitative subspace theorem constructs those polynomials. The certificate is sufficient, not asserted necessary; it could also be applied only to scales admitting a hypothetical exceptional sample. **Subsequent audit:** [the low-jet continuation](low-jet-comparison-audit.md) proves that the pinned qualitative polynomial-approximation theorem precludes a uniform such fixed-degree, strict-height construction at all sufficiently large ordinary scales. The implication remains valid as a contradiction device conditional on a bad sample; the alternative full-rank jet packet has no strict coefficient cap.
 
 ## 3. Positive test case: adjacent logarithmic Padé forms
 
