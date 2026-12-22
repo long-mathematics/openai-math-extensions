@@ -108,3 +108,10 @@ The problem of exponent two for every real irrational algebraic over $F$ remains
 - An isolated-exception example identifies why a finite bound on separated counterexample chains does not imply an input-dependent height cutoff.
 - Rational interval checks certify finite lower bounds through denominator $10^{12}$ for pi, log 2, zeta(3), Catalan's constant and the complete elliptic integral with parameter 1/2. These are finite statements only.
 - **Open:** the finite-scale arithmetic-tensor separation estimate with effective input-dependent constants. Neither the general effective exponent-two theorem nor the effective finite-extension theorem is claimed. The new note has a separate internal audit and no independent external review.
+
+**Single-sample tensor flag addendum.** [Research note](research/2026-12/period-approximation/single-sample-flags.md) · [exact checker](scripts/check_single_sample_flags.py).
+
+- Exact divided-power/Plücker formulas give an explicit normalized flag of every middle exterior rank from a single primitive approximation, with quadratic log-tilt amplification in the tensor degree.
+- That family compresses integrally to a single Veronese highest-weight module of dimension $K+1$ with explicitly controlled saturation factors (each divides a binomial coefficient); mixed products from the same sample similarly compress to one module.
+- Nonuniversal hyperplane normals obey the sharp height exponent $1/K$ up to explicit fixed-degree factors. Amplification alone gives no exponent improvement; the effective finite-scale tensor estimate is still open.
+- Exact finite tests verify 1,440 flag-minor identities, 126 flag packets and 30 intertwiner equalities. The elementary results have internal adversarial checks, not external review.
